@@ -1,0 +1,79 @@
+---
+// Current Chapter — Mimo (Series A), Master's thesis, preparing to found
+// Ref: content-plan.md §4
+import { Image } from 'astro:assets';
+import stockholmCurrent from '../assets/images/stockholm-current.jpg';
+---
+
+<section id="current" data-section-theme="dark" class="relative px-8 md:px-16 lg:px-24 py-24 md:py-32">
+  <h2 class="text-sm uppercase tracking-widest text-white/40">Now</h2>
+
+  <!-- Arc progression -->
+  <div class="mt-12 flex flex-wrap items-center gap-3 text-sm text-white/30">
+    <span>Bootstrap & sell</span>
+    <span aria-hidden="true">&rarr;</span>
+    <span>Early stage & scale</span>
+    <span aria-hidden="true">&rarr;</span>
+    <span class="text-white/80">Series A & learn</span>
+    <span aria-hidden="true">&rarr;</span>
+    <span class="text-white/20">Found my own thing</span>
+  </div>
+
+  <div class="mt-16 grid gap-12 md:gap-16 md:grid-cols-2 max-w-5xl">
+    <!-- Text column -->
+    <div class="space-y-10" data-reveal>
+      <div>
+        <h3 class="text-xl md:text-2xl font-bold">Mimo</h3>
+        <p class="mt-1 text-xs uppercase tracking-widest text-white/30">AI Engineer &middot; Series A &middot; Stockholm</p>
+        <p class="mt-4 text-white/60 leading-relaxed">
+          AI Engineer at a Series A fintech that raised &euro;18M+.
+          Building AI workflows for accounting automation in Go, Node.js, and Python.
+          30-person team across Stockholm and London.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xl md:text-2xl font-bold">MSc Data Science</h3>
+        <p class="mt-1 text-xs uppercase tracking-widest text-white/30">KTH Stockholm + UPM Madrid &middot; EIT Digital</p>
+        <p class="mt-4 text-white/60 leading-relaxed">
+          Double degree. GPA 4.6/5 at KTH, 8.8/10 at UPM.
+          Innovation &amp; Entrepreneurship minor.
+          GenAI for Startups summer school at University of Glasgow.
+        </p>
+      </div>
+
+      <!-- Ithaca mention -->
+      <div>
+        <h3 class="text-xl md:text-2xl font-bold">Ithaca</h3>
+        <p class="mt-1 text-xs uppercase tracking-widest text-white/30">Legal Tech AI &middot; Founded 2025 &middot; EIT Digital Venture</p>
+        <div class="mt-4 aspect-video max-w-sm overflow-hidden  bg-white/5">
+          <video
+            src="/videos/ithaca-commercial.mp4"
+            poster="/videos/ithaca-poster.jpg"
+            muted
+            playsinline
+            loop
+            preload="none"
+            class="h-full w-full object-cover"
+            data-autoplay-on-scroll
+          ></video>
+        </div>
+      </div>
+
+      <p class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
+        Next: founder.
+      </p>
+    </div>
+
+    <!-- Image column -->
+    <div class="aspect-[4/5] overflow-hidden  bg-white/5" data-reveal>
+      <Image
+        src={stockholmCurrent}
+        alt="Leandro in Stockholm"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        widths={[400, 800]}
+      />
+    </div>
+  </div>
+</section>

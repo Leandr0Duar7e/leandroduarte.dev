@@ -1,0 +1,68 @@
+---
+// Loading screen — pixel-art surfer rides a wave left→right as counter goes 0→100
+// Surfer character matches the pixel-art walker in the timeline section
+---
+
+<div class="preloader fixed inset-0 z-100 bg-black">
+  <!-- Counter (centered, pushed above wave area) -->
+  <div class="absolute inset-0 flex items-center justify-center" style="padding-bottom: 20vh;">
+    <div class="flex items-baseline gap-4">
+      <span class="preloader__label text-xs tracking-[0.3em] text-white/40 uppercase">Loading</span>
+      <span class="preloader__number text-white text-[clamp(1.25rem,2.5vw,2rem)] font-light tabular-nums leading-none">
+        0
+      </span>
+    </div>
+  </div>
+
+  <!-- Wave (full-width stepped path, revealed L→R with surfer) -->
+  <svg class="preloader__wave absolute bottom-[8%] left-0 w-full" style="height: 18vh;"
+    viewBox="0 0 200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="wave-clip">
+        <rect class="preloader__wave-mask" x="0" y="0" width="0" height="40"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#wave-clip)">
+      <!-- Stepped wave line (pixel-art aesthetic) -->
+      <path d="M0,30 H10 V28 H20 V30 H30 V27 H40 V29 H50 V26 H60 V28 H70 V25 H80 V27 H90 V24 H100 V26 H110 V23 H120 V25 H130 V22 H140 V24 H150 V21 H160 V23 H170 V20 H180 V22 H190 V19 H200"
+        stroke="white" stroke-opacity="0.35" stroke-width="0.6" fill="none" shape-rendering="crispEdges"/>
+      <!-- Water fill below wave -->
+      <path d="M0,30 H10 V28 H20 V30 H30 V27 H40 V29 H50 V26 H60 V28 H70 V25 H80 V27 H90 V24 H100 V26 H110 V23 H120 V25 H130 V22 H140 V24 H150 V21 H160 V23 H170 V20 H180 V22 H190 V19 H200 V40 H0 Z"
+        fill="white" fill-opacity="0.05"/>
+      <!-- Scan lines (retro water) -->
+      <line x1="0" y1="33" x2="200" y2="33" stroke="white" stroke-opacity="0.025" stroke-width="0.3"/>
+      <line x1="0" y1="36" x2="200" y2="36" stroke="white" stroke-opacity="0.018" stroke-width="0.3"/>
+      <line x1="0" y1="39" x2="200" y2="39" stroke="white" stroke-opacity="0.012" stroke-width="0.3"/>
+    </g>
+  </svg>
+
+  <!-- Pixel-art surfer (animated L→R by GSAP) -->
+  <svg class="preloader__surfer absolute"
+    style="width: clamp(44px, 5.5vw, 72px); bottom: 13%; left: 0;"
+    viewBox="0 0 10 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+    <!-- Head -->
+    <rect x="4" y="0" width="2" height="1" fill="white"/>
+    <!-- Shoulders -->
+    <rect x="3" y="1" width="4" height="1" fill="white"/>
+    <!-- Left arm + chest + right arm -->
+    <rect x="1" y="2" width="1" height="1" fill="white"/>
+    <rect x="4" y="2" width="2" height="1" fill="white"/>
+    <rect x="8" y="2" width="1" height="1" fill="white"/>
+    <!-- Hands + torso -->
+    <rect x="0" y="3" width="1" height="1" fill="white"/>
+    <rect x="4" y="3" width="2" height="1" fill="white"/>
+    <rect x="9" y="3" width="1" height="1" fill="white"/>
+    <!-- Crouched hips -->
+    <rect x="3" y="4" width="4" height="1" fill="white"/>
+    <!-- Bent legs -->
+    <rect x="2" y="5" width="1" height="1" fill="white"/>
+    <rect x="7" y="5" width="1" height="1" fill="white"/>
+    <!-- Feet on board -->
+    <rect x="1" y="6" width="1" height="1" fill="white"/>
+    <rect x="8" y="6" width="1" height="1" fill="white"/>
+    <!-- Surfboard -->
+    <rect x="0" y="7" width="10" height="1" fill="white"/>
+    <!-- Board edge -->
+    <rect x="1" y="8" width="8" height="1" fill="white" fill-opacity="0.25"/>
+  </svg>
+</div>

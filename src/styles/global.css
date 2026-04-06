@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+
+/* ============================================
+   Theme — Tailwind v4 CSS-based configuration
+   ============================================ */
+@theme {
+  /* Colors — brutal B&W palette */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  --color-gray-950: #0a0a0a;
+
+  /* Typography */
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-body: 'Inter Variable', sans-serif;
+
+  /* Easing — consistent across all animations */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-transition: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-cinematic: cubic-bezier(0.65, 0.05, 0, 1);
+  --duration-reveal: 0.9s;
+  --duration-transition: 1s;
+}
+
+/* ============================================
+   Base styles
+   ============================================ */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+/* ============================================
+   Lenis smooth scroll
+   ============================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ============================================
+   Pixel-art walker frame toggle (timeline)
+   ============================================ */
+.walker-frame-a {
+  animation: frame-a 0.5s steps(1) infinite;
+}
+
+.walker-frame-b {
+  animation: frame-b 0.5s steps(1) infinite;
+}
+
+@keyframes frame-a {
+  0%, 49% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes frame-b {
+  0%, 49% { visibility: hidden; }
+  50%, 100% { visibility: visible; }
+}
+
+/* ============================================
+   Noscript fallback — show hidden elements
+   ============================================ */
+noscript + .hero-subtitle,
+noscript ~ .hero-stat {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Show all GSAP-hidden elements immediately */
+  .hero-subtitle,
+  .hero-stat,
+  .giant-number,
+  .project-card,
+  .faq-block,
+  [data-reveal],
+  .timeline-event {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Show only one walker frame */
+  .walker-frame-b {
+    display: none !important;
+  }
+}

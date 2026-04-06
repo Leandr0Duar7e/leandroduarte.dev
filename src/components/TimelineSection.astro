@@ -1,0 +1,117 @@
+---
+// Horizontal Timeline — man walking on rotating earth, life events scroll past
+// Vertical scroll triggers horizontal movement via GSAP ScrollTrigger
+// Ref: content-plan.md §7, design-code-patterns.md §9
+
+const events = [
+  { year: 2005, text: 'Started working in family business, age 8' },
+  { year: 2015, text: 'Football District Champion' },
+  { year: 2015, text: 'Youth Parliament Finalist' },
+  { year: 2018, text: 'Started BSc Mathematics at FCUL — GPA 18/20' },
+  { year: 2019, text: 'Transferred to IST — hardest maths in Portugal' },
+  { year: 2020, text: 'COVID → Founded Centro de Explicações Online' },
+  { year: 2021, text: 'Sold tutoring center — first exit at 20' },
+  { year: 2021, text: 'Created Tenho Média Pa\'Isto podcast' },
+  { year: 2021, text: 'Entered 42 School — selected 50/150' },
+  { year: 2022, text: 'Founded Hash Game Store' },
+  { year: 2022, text: 'Web Summit 2022 — Alpha Startup' },
+  { year: 2022, text: 'Joined JUNITEC — Junior Enterprise' },
+  { year: 2023, text: 'Graduated BSc from IST' },
+  { year: 2023, text: 'Podcast ends — 600k+ views' },
+  { year: 2024, text: 'Master\'s at KTH Stockholm' },
+  { year: 2024, text: 'Joined Sonant AI — 5th member' },
+  { year: 2024, text: 'Seville Marathon — 3h 34m' },
+  { year: 2025, text: 'San Francisco — Stanford + Pear VC' },
+  { year: 2025, text: 'Founded Ithaca' },
+  { year: 2026, text: 'Joined Mimo — Series A' },
+];
+---
+
+<section id="timeline" data-section-theme="dark" class="relative">
+  <!-- Desktop: horizontal scroll driven by vertical scroll -->
+  <div class="timeline-scroll-container min-h-[400vh] hidden md:block">
+    <div class="sticky top-0 h-screen overflow-hidden flex flex-col justify-end">
+
+      <!-- Section label -->
+      <span class="absolute top-8 right-8 md:right-16 lg:right-24 text-[10px] uppercase tracking-[0.3em] text-white/20">Life Timeline</span>
+
+      <!-- Ghost year display -->
+      <span class="timeline-year absolute top-8 left-8 md:left-16 lg:left-24 text-[clamp(5rem,10vw,10rem)] font-bold text-white/[0.07] leading-none pointer-events-none select-none" aria-hidden="true">
+        2005
+      </span>
+
+      <!-- Earth + walking figure -->
+      <div class="timeline-earth-wrapper flex flex-col items-center mb-8">
+        <!-- Walking figure (pixel art, two-frame walk cycle) -->
+        <div class="timeline-walker relative w-8 h-12 mb-[-2px]">
+          <!-- Frame A: legs wide (stride) -->
+          <svg class="walker-frame-a absolute inset-0 w-full h-full" viewBox="0 0 6 8" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="0" width="2" height="2" fill="white"/>
+            <rect x="1" y="2" width="4" height="1" fill="white"/>
+            <rect x="2" y="3" width="2" height="2" fill="white"/>
+            <rect x="1" y="5" width="4" height="1" fill="white"/>
+            <rect x="1" y="6" width="1" height="1" fill="white"/>
+            <rect x="4" y="6" width="1" height="1" fill="white"/>
+            <rect x="0" y="7" width="1" height="1" fill="white"/>
+            <rect x="5" y="7" width="1" height="1" fill="white"/>
+          </svg>
+          <!-- Frame B: legs narrow (passing) -->
+          <svg class="walker-frame-b absolute inset-0 w-full h-full" viewBox="0 0 6 8" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="0" width="2" height="2" fill="white"/>
+            <rect x="1" y="2" width="4" height="1" fill="white"/>
+            <rect x="2" y="3" width="2" height="2" fill="white"/>
+            <rect x="1" y="5" width="4" height="1" fill="white"/>
+            <rect x="2" y="6" width="2" height="1" fill="white"/>
+            <rect x="1" y="7" width="1" height="1" fill="white"/>
+            <rect x="4" y="7" width="1" height="1" fill="white"/>
+          </svg>
+        </div>
+
+        <!-- Earth globe -->
+        <svg class="timeline-earth w-[clamp(120px,18vw,220px)] aspect-square" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="earth-rotate">
+            <!-- Outer circle -->
+            <circle cx="100" cy="100" r="95" stroke="white" stroke-opacity="0.15" stroke-width="1"/>
+            <!-- Latitude lines -->
+            <ellipse cx="100" cy="55" rx="82" ry="8" stroke="white" stroke-opacity="0.08" stroke-width="0.75"/>
+            <ellipse cx="100" cy="75" rx="90" ry="6" stroke="white" stroke-opacity="0.08" stroke-width="0.75"/>
+            <ellipse cx="100" cy="100" rx="95" ry="5" stroke="white" stroke-opacity="0.1" stroke-width="0.75"/>
+            <ellipse cx="100" cy="125" rx="90" ry="6" stroke="white" stroke-opacity="0.08" stroke-width="0.75"/>
+            <ellipse cx="100" cy="145" rx="82" ry="8" stroke="white" stroke-opacity="0.08" stroke-width="0.75"/>
+            <!-- Longitude lines -->
+            <ellipse cx="100" cy="100" rx="40" ry="95" stroke="white" stroke-opacity="0.1" stroke-width="0.75"/>
+            <ellipse cx="100" cy="100" rx="70" ry="95" stroke="white" stroke-opacity="0.08" stroke-width="0.75"/>
+            <ellipse cx="100" cy="100" rx="15" ry="95" stroke="white" stroke-opacity="0.08" stroke-width="0.75"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Horizontal timeline track -->
+      <div class="timeline-track-wrapper w-full overflow-visible px-8 md:px-16 lg:px-24 pb-12">
+        <div class="timeline-track flex items-start gap-12 md:gap-16">
+          {events.map((event) => (
+            <div class="timeline-event flex-shrink-0 w-40 md:w-52 opacity-0">
+              <span class="text-xs text-white/30 uppercase tracking-widest tabular-nums">{event.year}</span>
+              <div class="mt-1 h-px w-8 bg-white/20"></div>
+              <p class="mt-3 text-sm text-white/60 leading-snug">{event.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile: vertical timeline fallback -->
+  <div class="md:hidden px-8 py-24">
+    <h2 class="text-sm uppercase tracking-widest text-white/40">Timeline</h2>
+    <div class="mt-12 space-y-6 border-l border-white/10 pl-6">
+      {events.map((event) => (
+        <div class="timeline-event-mobile" data-reveal>
+          <span class="text-xs text-white/30 uppercase tracking-widest tabular-nums">{event.year}</span>
+          <p class="mt-1 text-sm text-white/60 leading-snug">{event.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

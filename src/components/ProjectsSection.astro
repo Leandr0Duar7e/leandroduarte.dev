@@ -1,0 +1,137 @@
+---
+// Featured Projects — 3 spotlight cards
+// Tenho Média Pa'Isto, Sonant AI, Centro de Explicações Online
+// Ref: content-plan.md §3
+import ProjectCard from './ProjectCard.astro';
+import { Image } from 'astro:assets';
+import sonantSf from '../assets/images/sonant-sf.jpg';
+import tmpiStudio from '../assets/images/tmpi-studio.jpg';
+---
+
+<section id="projects" data-section-theme="dark" class="relative bg-gray-950 px-8 md:px-16 lg:px-24 py-32 md:py-40">
+  <h2 class="text-[10px] uppercase tracking-[0.3em] text-white/25">Featured Projects</h2>
+
+  <div class="mt-20 md:mt-28 space-y-28 md:space-y-36">
+
+    <!-- 1. Tenho Média Pa'Isto -->
+    <ProjectCard
+      title="Tenho Média Pa'Isto"
+      hook="Built Portugal's leading education podcast — 600k+ views helping a generation choose their future."
+      link="https://www.youtube.com/c/TenhoMediaPaIsto"
+    >
+      <div class="mt-10 grid gap-8 md:grid-cols-[1fr_1fr]">
+        <div class="space-y-1">
+          <div class="aspect-video overflow-hidden bg-white/5">
+            <video
+              src="/videos/tmpi-clip.mp4"
+              poster="/videos/tmpi-poster.jpg"
+              muted
+              playsinline
+              loop
+              preload="none"
+              class="h-full w-full object-cover"
+              data-autoplay-on-scroll
+            ></video>
+          </div>
+          <div class="overflow-hidden bg-white/5">
+            <Image
+              src={tmpiStudio}
+              alt="Tenho Média Pa'Isto studio"
+              class="h-full w-full object-cover"
+              loading="lazy"
+              widths={[400, 800]}
+            />
+          </div>
+        </div>
+        <div class="flex flex-col justify-center space-y-6">
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">600k+</span>
+            <span class="text-xs text-white/30 uppercase tracking-widest">views</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">12.3k</span>
+            <span class="text-xs text-white/30 uppercase tracking-widest">subscribers</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">67</span>
+            <span class="text-xs text-white/30 uppercase tracking-widest">episodes</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">4.98</span>
+            <span class="text-xs text-white/30 uppercase tracking-widest">Spotify</span>
+          </div>
+          <p class="text-sm text-white/35 leading-relaxed pt-4">
+            Created and led a 5-person team for 2.5 years.
+          </p>
+        </div>
+      </div>
+    </ProjectCard>
+
+    <!-- 2. Sonant AI -->
+    <ProjectCard
+      title="Sonant AI"
+      hook="2nd engineer at an AI startup. Raised ~$5M. Moved to San Francisco. Built the product from zero."
+      link="https://www.sonant.ai/"
+    >
+      <div class="mt-10 space-y-8">
+        <div class="aspect-[21/9] max-w-2xl overflow-hidden bg-white/5">
+          <Image
+            src={sonantSf}
+            alt="Sonant AI team in San Francisco"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            widths={[600, 1200]}
+          />
+        </div>
+        <div class="grid gap-8 md:grid-cols-3 text-sm">
+          <div>
+            <span class="text-white/20 uppercase tracking-[0.2em] text-[10px]">Role</span>
+            <p class="mt-3 text-white/50 leading-relaxed">5th person in. Full codebase ownership: Python, FastAPI, LLM logic, TTS/STT, agent workflows.</p>
+          </div>
+          <div>
+            <span class="text-white/20 uppercase tracking-[0.2em] text-[10px]">Silicon Valley</span>
+            <p class="mt-3 text-white/50 leading-relaxed">Lived at Stanford campus. Worked from Pear VC office. Company raised ~$5M.</p>
+          </div>
+          <div>
+            <span class="text-white/20 uppercase tracking-[0.2em] text-[10px]">Impact</span>
+            <p class="mt-3 text-white/50 leading-relaxed">43% staff productivity gain. 8X ROI in 30 days. Featured in Forbes.</p>
+          </div>
+        </div>
+      </div>
+    </ProjectCard>
+
+    <!-- 3. Centro de Explicações Online -->
+    <ProjectCard
+      title="Centro de Explicações Online"
+      hook="Spotted a gap during COVID. Built an online tutoring platform. Sold it within a year."
+      link="https://portaldasabedoria.pt/"
+    >
+      <div class="mt-10">
+        <div class="flex flex-wrap gap-10 md:gap-14">
+          <div>
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">20+</span>
+            <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">tutors</span>
+          </div>
+          <div>
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">100+</span>
+            <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">students</span>
+          </div>
+          <div>
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">&lt;1yr</span>
+            <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">to exit</span>
+          </div>
+          <div>
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none">20</span>
+            <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">years old</span>
+          </div>
+        </div>
+        <p class="mt-8 text-sm text-white/35 max-w-xl leading-relaxed">
+          COVID lockdown hit. Every tutoring center in Portugal had a terrible website
+          and suddenly needed to be online. The podcast started as marketing for this business —
+          a hack that became its own thing. Now operates as Portal da Sabedoria.
+        </p>
+      </div>
+    </ProjectCard>
+
+  </div>
+</section>

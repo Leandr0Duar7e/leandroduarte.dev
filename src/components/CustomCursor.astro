@@ -1,0 +1,9 @@
+---
+// Custom cursor with trailing effect (desktop only)
+// Logic handled by cursor.js — this is the DOM element
+// Ref: design-code-patterns.md §5 (Option A: lerp-based)
+---
+
+<div class="custom-cursor pointer-events-none fixed left-0 top-0 z-[9999] hidden h-5 w-5 rounded-full border-2 border-white/50 md:block"
+     style="transform: translate(calc(var(--cursor-x) * 100vw - 50%), calc(var(--cursor-y) * 100vh - 50%));">
+</div>

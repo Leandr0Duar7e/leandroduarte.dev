@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Leandro Duarte',
+  description = 'Portuguese founder. Builder. From selling vegetables to shipping AI.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+
+    <!-- OpenGraph — critical for LinkedIn sharing -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+
+    <!-- Noscript: show all GSAP-hidden elements, hide preloader -->
+    <noscript>
+      <style>
+        .preloader { display: none !important; }
+        .hero-subtitle, .hero-stat, .giant-number,
+        .project-card, .faq-block, [data-reveal],
+        .timeline-event { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <slot />
+
+    <!-- Main script entry — initializes Lenis + GSAP foundation, then all effects -->
+    <script>
+      import '../scripts/index.js';
+    </script>
+  </body>
+</html>

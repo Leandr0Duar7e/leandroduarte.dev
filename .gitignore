@@ -1,10 +1,24 @@
-node_modules/
+# Astro
 dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment
 .env
 .env.local
 .env.*.local
+
+# Claude Code
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Planning/reference assets (not needed for build)
+docs/media/
+docs/screenshots/
+docs/february26CV.pdf
+test-results/
 
 # OS
 .DS_Store

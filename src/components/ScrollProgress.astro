@@ -1,0 +1,21 @@
+---
+// Fixed scroll percentage indicator + 3D Rubik's cube
+// Sits on right side of viewport, visible throughout scroll
+// Ref: design-code-patterns.md §7, §8
+---
+
+<div class="scroll-progress fixed right-8 top-1/2 z-50 -translate-y-1/2 hidden md:block">
+  <!-- 3D Cube -->
+  <div class="cube-viewport" style="perspective: 600px; width: 60px; height: 60px;">
+    <div class="cube relative h-full w-full" style="transform-style: preserve-3d;">
+      <div class="cube__face cube__face--front absolute h-[60px] w-[60px] border border-white/15" style="transform: rotateY(0deg) translateZ(30px);"></div>
+      <div class="cube__face cube__face--back absolute h-[60px] w-[60px] border border-white/15" style="transform: rotateY(180deg) translateZ(30px);"></div>
+      <div class="cube__face cube__face--right absolute h-[60px] w-[60px] border border-white/15" style="transform: rotateY(90deg) translateZ(30px);"></div>
+      <div class="cube__face cube__face--left absolute h-[60px] w-[60px] border border-white/15" style="transform: rotateY(-90deg) translateZ(30px);"></div>
+      <div class="cube__face cube__face--top absolute h-[60px] w-[60px] border border-white/15" style="transform: rotateX(90deg) translateZ(30px);"></div>
+      <div class="cube__face cube__face--bottom absolute h-[60px] w-[60px] border border-white/15" style="transform: rotateX(-90deg) translateZ(30px);"></div>
+    </div>
+    <!-- Percentage overlay -->
+    <span class="scroll-progress__number absolute inset-0 flex items-center justify-center text-xs text-white z-10">0%</span>
+  </div>
+</div>
