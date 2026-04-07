@@ -8,11 +8,11 @@ export function initVideoAutoplay() {
   document.querySelectorAll('[data-autoplay-on-scroll]').forEach((video) => {
     ScrollTrigger.create({
       trigger: video,
-      start: 'top 80%',
-      end: 'bottom 20%',
-      onEnter: () => video.play(),
+      start: 'top bottom',
+      end: 'bottom top',
+      onEnter: () => video.play().catch(() => {}),
       onLeave: () => video.pause(),
-      onEnterBack: () => video.play(),
+      onEnterBack: () => video.play().catch(() => {}),
       onLeaveBack: () => video.pause(),
     });
   });

@@ -16,6 +16,14 @@ export function initPreloader() {
   const waterFill = document.querySelector('.preloader__water-fill');
   const foamDots = gsap.utils.toArray('.preloader__foam');
 
+  // Surfer limb elements for reactive body animation
+  const surferArmBack  = document.querySelector('.surfer-arm-back');
+  const surferArmFront = document.querySelector('.surfer-arm-front');
+  const surferLegBack  = document.querySelector('.surfer-leg-back');
+  const surferLegFront = document.querySelector('.surfer-leg-front');
+  const surferHead     = document.querySelector('.surfer-head');
+  const surferSpray    = document.querySelector('.surfer-spray');
+
   if (!preloader || !numberEl) return;
 
   // --- Initial states ---
@@ -23,6 +31,12 @@ export function initPreloader() {
   // Surfer: start slightly left of viewport
   const surferWidth = surfer ? surfer.getBoundingClientRect().width : 0;
   if (surfer) gsap.set(surfer, { x: -surferWidth * 0.5 });
+
+  // Set SVG transform origins on limb groups (joint positions in viewBox coords)
+  if (surferArmBack)  gsap.set(surferArmBack,  { svgOrigin: '28 17' });
+  if (surferArmFront) gsap.set(surferArmFront, { svgOrigin: '28 17' });
+  if (surferLegBack)  gsap.set(surferLegBack,  { svgOrigin: '26 30' });
+  if (surferLegFront) gsap.set(surferLegFront, { svgOrigin: '26 30' });
 
   const counter = { value: 0 };
   const progress = { value: 0 };
@@ -50,8 +64,8 @@ export function initPreloader() {
   // 1. Counter 0→100 (stepped, digital feel)
   tl.to(counter, {
     value: 100,
-    duration: 3,
-    ease: 'steps(14)',
+    duration: 4,
+    ease: 'steps(18)',
     onUpdate: () => {
       const v = Math.round(counter.value);
       numberEl.textContent = v;
@@ -69,7 +83,7 @@ export function initPreloader() {
 
     tl.to(progress, {
       value: 1,
-      duration: 3,
+      duration: 4,
       ease: 'none',
       onUpdate: () => {
         const p = progress.value;
@@ -89,6 +103,31 @@ export function initPreloader() {
         const tilt = Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI) * 0.7;
 
         gsap.set(surfer, { x, bottom: bottomPx, rotation: tilt });
+
+        // Reactive body animation — limbs adjust to wave angle + idle sway
+        const time = performance.now() / 1000;
+        const idleSway = Math.sin(time * 3) * 2.5;
+
+        const armBackRot  = tilt * -0.5 + idleSway;
+        const armFrontRot = tilt * 0.4 - idleSway * 0.7;
+        const legRot      = tilt * 0.2 + Math.sin(time * 2.5) * 1;
+
+        if (surferArmBack)  gsap.set(surferArmBack,  { rotation: armBackRot });
+        if (surferArmFront) gsap.set(surferArmFront, { rotation: armFrontRot });
+        if (surferLegBack)  gsap.set(surferLegBack,  { rotation: legRot });
+        if (surferLegFront) gsap.set(surferLegFront, { rotation: -legRot * 0.5 });
+
+        // Head micro-nod tracking wave direction
+        if (surferHead) gsap.set(surferHead, { attr: { cy: 7 + tilt * 0.04 } });
+
+        // Spray — only visible on descent (positive tilt = downhill)
+        if (surferSpray) {
+          const sprayOpacity = Math.max(0, tilt / 15) * 0.3;
+          gsap.set(surferSpray, {
+            opacity: sprayOpacity,
+            x: Math.sin(time * 8) * 1.5,
+          });
+        }
       },
     }, mainStart);
   }
@@ -102,7 +141,7 @@ export function initPreloader() {
       duration: 0.5,
       stagger: 0.06,
       ease: 'power2.out',
-    }, mainStart + 2.4);
+    }, mainStart + 3.2);
   }
 
   return tl;

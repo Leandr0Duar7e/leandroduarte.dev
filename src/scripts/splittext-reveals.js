@@ -89,19 +89,6 @@ function runHeroSequence() {
   const portrait = document.querySelector('.hero-portrait');
   if (portrait) gsap.set(portrait, { opacity: 1 });
 
-  // Giant numbers parallax on scroll
-  gsap.utils.toArray('.giant-number').forEach((el) => {
-    gsap.to(el, {
-      yPercent: -30,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
-  });
 }
 
 function initScrollReveals() {

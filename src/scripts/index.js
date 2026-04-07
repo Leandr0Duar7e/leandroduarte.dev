@@ -17,6 +17,7 @@ import { initCube } from './cube.js';
 import { initNavTheme } from './nav-theme.js';
 import { initVideoAutoplay } from './video-autoplay.js';
 import { initTimeline } from './timeline.js';
+import { initParallax } from './parallax.js';
 
 // 1. Foundation
 initSmoothScroll();
@@ -32,6 +33,9 @@ initNavTheme();
 // 4. Content animations
 initSplitTextReveals();
 initTextReading();
+
+// 4b. Parallax depth effects (hero + projects)
+initParallax();
 
 // 5. Timeline (desktop horizontal scroll)
 initTimeline();

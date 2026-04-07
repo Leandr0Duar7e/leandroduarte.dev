@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import heroPortrait from '../assets/images/hero-portrait.jpg';
 ---
 
-<section id="hero" data-section-theme="light" class="relative min-h-screen overflow-hidden">
+<section id="hero" data-section-theme="light" class="relative min-h-screen">
   <!-- Giant decorative numbers (ghost layer) — deliberate design elements -->
   <div class="pointer-events-none select-none absolute inset-0 z-0" aria-hidden="true">
     <span class="giant-number absolute -bottom-[8%] -right-[2%] text-[clamp(18rem,45vw,55rem)] leading-[0.8] font-bold text-black/[0.06] opacity-0">5</span>
@@ -27,19 +27,19 @@ import heroPortrait from '../assets/images/hero-portrait.jpg';
       <!-- Stats row — big numbers as design elements -->
       <div class="hero-stats mt-16 md:mt-20 flex flex-wrap gap-10 md:gap-14 lg:gap-20">
         <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">5</span>
+          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">5</span>
           <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">ventures</span>
         </div>
         <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">1</span>
+          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">1</span>
           <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">exit at 20</span>
         </div>
         <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">600k</span>
+          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">600k</span>
           <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">views</span>
         </div>
         <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">3:34</span>
+          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">3:34</span>
           <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">marathon</span>
         </div>
       </div>

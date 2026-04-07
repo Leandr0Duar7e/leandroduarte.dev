@@ -50,28 +50,40 @@
     <circle class="preloader__foam" cx="1025" cy="45" r="1.2" fill="white" opacity="0"/>
   </svg>
 
-  <!-- Stickman surfer (separate element, positioned by GSAP) -->
+  <!-- Stickman surfer — skater-surfer hybrid (separate element, positioned by GSAP) -->
   <svg class="preloader__surfer absolute"
     style="width: clamp(40px, 5vw, 64px); bottom: 15%; left: 0;"
-    viewBox="0 0 60 58" xmlns="http://www.w3.org/2000/svg"
-    fill="none" stroke="white" stroke-opacity="0.15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Head -->
-    <circle cx="30" cy="8" r="6"/>
-    <!-- Torso (forward lean for surf crouch) -->
-    <line x1="30" y1="14" x2="26" y2="32"/>
-    <!-- Back arm (reaching back for balance) -->
-    <path d="M 27,22 Q 16,16 8,18"/>
-    <!-- Front arm (reaching forward) -->
-    <path d="M 27,22 Q 38,18 48,22"/>
-    <!-- Back leg (bent knee, crouched) -->
-    <path d="M 26,32 Q 18,40 14,48"/>
-    <!-- Front leg (bent knee, crouched) -->
-    <path d="M 26,32 Q 34,40 38,48"/>
-    <!-- Back foot -->
-    <line x1="11" y1="48" x2="16" y2="48"/>
-    <!-- Front foot -->
-    <line x1="36" y1="48" x2="41" y2="48"/>
-    <!-- Surfboard (curved, thick stroke) -->
-    <path d="M 2,52 Q 30,48 58,51" stroke-width="3.5"/>
+    viewBox="0 0 60 56" xmlns="http://www.w3.org/2000/svg"
+    fill="none" stroke="white" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Head (forward lean) -->
+    <circle class="surfer-head" cx="32" cy="7" r="5"/>
+    <!-- Torso (curved forward lean, S-curve for dynamism) -->
+    <path class="surfer-torso" d="M 31,12 Q 29,22 26,30"/>
+    <!-- Back arm (reaching back-and-down for balance) -->
+    <g class="surfer-arm-back">
+      <path d="M 28,17 Q 18,14 10,20"/>
+    </g>
+    <!-- Front arm (reaching forward-and-up) -->
+    <g class="surfer-arm-front">
+      <path d="M 28,17 Q 38,13 46,18"/>
+    </g>
+    <!-- Back leg (deep crouch, knee bent back) -->
+    <g class="surfer-leg-back">
+      <path d="M 26,30 Q 19,38 16,46"/>
+      <line x1="13" y1="46" x2="18" y2="46"/>
+    </g>
+    <!-- Front leg (deep crouch, knee bent forward) -->
+    <g class="surfer-leg-front">
+      <path d="M 26,30 Q 34,38 36,46"/>
+      <line x1="34" y1="46" x2="39" y2="46"/>
+    </g>
+    <!-- Surfboard (curved, thick) -->
+    <path class="surfer-board" d="M 2,50 Q 20,46 38,47 Q 50,48 58,50" stroke-width="3.5"/>
+    <!-- Spray trail (initially invisible, activated on descent) -->
+    <g class="surfer-spray" opacity="0">
+      <line x1="4" y1="50" x2="0" y2="47" stroke-width="1.5"/>
+      <line x1="6" y1="49" x2="1" y2="44" stroke-width="1"/>
+      <line x1="8" y1="50" x2="4" y2="48" stroke-width="1.2"/>
+    </g>
   </svg>
 </div>

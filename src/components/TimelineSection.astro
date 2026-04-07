@@ -4,6 +4,7 @@
 // Ref: content-plan.md §7, design-code-patterns.md §9
 
 const events = [
+  { year: 2000, text: 'Born in Portugal' },
   { year: 2005, text: 'Started working in family business, age 8' },
   { year: 2015, text: 'Football District Champion' },
   { year: 2015, text: 'Youth Parliament Finalist' },
@@ -30,18 +31,24 @@ const events = [
 <section id="timeline" data-section-theme="light" class="relative">
   <!-- Desktop: horizontal scroll driven by vertical scroll -->
   <div class="timeline-scroll-container min-h-[400vh] hidden md:block">
-    <div class="sticky top-0 h-screen overflow-hidden flex flex-col justify-end">
+    <div class="sticky top-0 h-screen overflow-hidden flex flex-col justify-end relative">
 
       <!-- Section label -->
       <span class="absolute top-8 right-8 md:right-16 lg:right-24 text-[10px] uppercase tracking-[0.3em] text-black/20">Life Timeline</span>
 
       <!-- Ghost year display -->
-      <span class="timeline-year absolute top-8 left-8 md:left-16 lg:left-24 text-[clamp(5rem,10vw,10rem)] font-bold text-black/[0.07] leading-none pointer-events-none select-none" aria-hidden="true">
-        2005
+      <span class="timeline-year absolute top-8 left-8 md:left-16 lg:left-24 text-[clamp(5rem,10vw,10rem)] font-bold text-accent/[0.10] leading-none pointer-events-none select-none" aria-hidden="true">
+        2000
       </span>
 
-      <!-- Earth + walking figure -->
-      <div class="timeline-earth-wrapper flex flex-col items-center mb-8">
+      <!-- Decorative arc path showing the globe's trajectory -->
+      <svg class="timeline-arc-path absolute left-0 w-full pointer-events-none" style="top: calc(55% - 160px); height: 160px;" viewBox="0 0 1000 160" preserveAspectRatio="none" fill="none">
+        <path d="M 0,160 Q 500,0 1000,160" stroke="black" stroke-opacity="0.06" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="6 6"/>
+      </svg>
+
+      <!-- Earth + walking figure — arc path from left to right -->
+      <div class="timeline-earth-mover absolute left-0 top-[55%] -translate-y-1/2">
+      <div class="timeline-earth-wrapper flex flex-col items-center">
         <!-- Walking figure (line-art stickman, matches surfer style) -->
         <svg class="timeline-walker w-8 h-12 mb-[-2px]" viewBox="0 0 32 48" fill="none" xmlns="http://www.w3.org/2000/svg"
           stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -54,7 +61,7 @@ const events = [
         </svg>
 
         <!-- Earth globe -->
-        <svg class="timeline-earth w-[clamp(120px,18vw,220px)] aspect-square" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="timeline-earth w-[clamp(100px,14vw,170px)] aspect-square" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g class="earth-rotate">
             <!-- Outer circle -->
             <circle cx="100" cy="100" r="95" stroke="black" stroke-opacity="0.15" stroke-width="1"/>
@@ -70,6 +77,7 @@ const events = [
             <ellipse cx="100" cy="100" rx="15" ry="95" stroke="black" stroke-opacity="0.08" stroke-width="0.75"/>
           </g>
         </svg>
+      </div>
       </div>
 
       <!-- Horizontal timeline track -->

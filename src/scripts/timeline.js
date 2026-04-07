@@ -18,6 +18,8 @@ export function initTimeline() {
   const earth = document.querySelector('.earth-rotate');
   const yearDisplay = document.querySelector('.timeline-year');
   const events = gsap.utils.toArray('.timeline-event');
+  const earthMover = document.querySelector('.timeline-earth-mover');
+  const earthWrapper = document.querySelector('.timeline-earth-wrapper');
 
   if (!container || !track || !events.length) return;
 
@@ -50,6 +52,26 @@ export function initTimeline() {
     }, 0);
   }
 
+  // Arc path — outer wrapper moves X (linear left→right)
+  if (earthMover) {
+    tl.to(earthMover, {
+      x: () => window.innerWidth - (earthWrapper?.offsetWidth || 200) - 80,
+      ease: 'none',
+    }, 0);
+  }
+
+  // Arc path — inner wrapper moves Y (curved upward, hill shape)
+  if (earthWrapper) {
+    tl.to(earthWrapper, {
+      keyframes: {
+        "0%":   { y: 0, ease: 'sine.inOut' },
+        "50%":  { y: -160, ease: 'sine.inOut' },
+        "100%": { y: 0 },
+      },
+      ease: 'none',
+    }, 0);
+  }
+
   // Update ghost year display
   if (yearDisplay) {
     ScrollTrigger.create({
@@ -57,7 +79,7 @@ export function initTimeline() {
       start: 'top top',
       end: () => `+=${container.offsetHeight - window.innerHeight}`,
       onUpdate: (self) => {
-        const year = Math.round(2005 + self.progress * 21);
+        const year = Math.round(2000 + self.progress * 26);
         yearDisplay.textContent = year;
       },
     });
