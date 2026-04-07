@@ -31,42 +31,50 @@ export function initSplitTextReveals() {
 }
 
 function runHeroSequence() {
-  const tl = gsap.timeline({ delay: 0.2 });
+  const tl = gsap.timeline({ delay: 0.08 });
 
-  // 1. Title character reveal
-  const titleEl = document.querySelector('.hero-title');
-  if (titleEl) {
-    const split = SplitText.create(titleEl, {
+  // Center-out snap typing effect
+  function typeFromCenter(el, startTime) {
+    const split = SplitText.create(el, {
       type: 'words, chars',
       autoSplit: true,
-      mask: 'chars',
     });
-
-    tl.from(split.chars, {
-      yPercent: -120,
-      scale: 1.2,
-      stagger: 0.015,
-      duration: 1,
-      ease: 'expo.out',
-    }, 0);
+    const charsByWord = split.words.map(word =>
+      split.chars.filter(char => word.contains(char))
+    );
+    gsap.set(split.chars, { visibility: 'hidden' });
+    charsByWord.forEach((chars, wi) => {
+      tl.to(chars, {
+        visibility: 'visible',
+        duration: 0.01,
+        stagger: { each: 0.025, from: 'center' },
+      }, startTime + wi * 0.05);
+    });
   }
 
-  // 2. Subtitle fade up
-  tl.to('.hero-subtitle', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-  }, 0.6);
+  // 1. Title (starts CSS-invisible; make container visible, chars stay hidden until animated)
+  const titleEl = document.querySelector('.hero-title');
+  if (titleEl) {
+    titleEl.style.visibility = 'visible';
+    typeFromCenter(titleEl, 0);
+  }
 
-  // 3. Stats stagger in
-  tl.to('.hero-stat', {
-    opacity: 1,
-    y: 0,
-    stagger: 0.1,
-    duration: 0.7,
-    ease: 'power3.out',
-  }, 0.9);
+  // 2. Subtitle — same typing effect
+  const subtitleEl = document.querySelector('.hero-subtitle');
+  if (subtitleEl) {
+    gsap.set(subtitleEl, { opacity: 1, y: 0 });
+    typeFromCenter(subtitleEl, 0.25);
+  }
+
+  // 3. Stats — number then label, each stat staggers
+  gsap.utils.toArray('.hero-stat').forEach((stat, si) => {
+    gsap.set(stat, { opacity: 1, y: 0 });
+    const numEl = stat.querySelector('.hero-stat__number');
+    const lblEl = stat.querySelector('.hero-stat__label');
+    const t = 0.45 + si * 0.07;
+    if (numEl) typeFromCenter(numEl, t);
+    if (lblEl) typeFromCenter(lblEl, t + 0.04);
+  });
 
   // 4. Ghost numbers fade in (to their CSS opacity, not full)
   gsap.utils.toArray('.giant-number').forEach((el) => {
@@ -77,15 +85,9 @@ function runHeroSequence() {
     }, 1.2);
   });
 
-  // 5. Hero portrait fade in
+  // 5. Hero portrait — pixelate-in handled by preloader.js, just ensure visibility
   const portrait = document.querySelector('.hero-portrait');
-  if (portrait) {
-    tl.to(portrait, {
-      opacity: 1,
-      duration: 1,
-      ease: 'power3.out',
-    }, 0.8);
-  }
+  if (portrait) gsap.set(portrait, { opacity: 1 });
 
   // Giant numbers parallax on scroll
   gsap.utils.toArray('.giant-number').forEach((el) => {

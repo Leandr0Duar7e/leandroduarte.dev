@@ -4,11 +4,17 @@
 ---
 
 <div class="preloader fixed inset-0 z-100 bg-black">
-  <!-- Counter (centered, pushed above wave area) -->
+  <!-- "Loading" label — left-aligned -->
+  <div class="absolute left-[8vw] top-1/2 -translate-y-1/2" style="padding-bottom: 20vh;">
+    <div class="overflow-hidden">
+      <span class="preloader__label block text-[clamp(1rem,2vw,1.5rem)] tracking-[0.3em] text-surface/40 uppercase font-light translate-y-full">Loading</span>
+    </div>
+  </div>
+
+  <!-- Counter — centered -->
   <div class="absolute inset-0 flex items-center justify-center" style="padding-bottom: 20vh;">
-    <div class="flex items-baseline gap-4">
-      <span class="preloader__label text-xs tracking-[0.3em] text-white/40 uppercase">Loading</span>
-      <span class="preloader__number text-white text-[clamp(1.25rem,2.5vw,2rem)] font-light tabular-nums leading-none">
+    <div class="overflow-hidden">
+      <span class="preloader__number block text-surface text-[clamp(1rem,2vw,1.5rem)] font-light tabular-nums leading-none translate-y-full">
         0
       </span>
     </div>
@@ -19,36 +25,36 @@
     style="height: 30vh;" viewBox="0 0 1200 200" preserveAspectRatio="none"
     xmlns="http://www.w3.org/2000/svg">
 
-    <!-- Background wave (subtle depth layer) -->
+    <!-- Background wave (subtle depth layer, slightly offset for parallax) -->
     <path class="preloader__wave-bg" pathLength="1"
-      d="M 0,158 C 120,156 220,150 360,145 S 600,120 780,98 S 1000,46 1150,36 L 1200,33"
-      stroke="white" stroke-opacity="0.08" stroke-width="1" fill="none"
+      d="M 0,135 C 60,135 110,112 170,112 S 310,146 370,146 S 540,88 600,88 S 770,154 820,154 S 990,62 1040,62 S 1170,135 1200,135"
+      stroke="white" stroke-opacity="0.04" stroke-width="1" fill="none"
       stroke-linecap="round"/>
 
-    <!-- Main wave line (smooth bezier, builds from calm to crest) -->
+    <!-- Main wave line (3 crests of increasing amplitude along sea line) -->
     <path class="preloader__wave-main" pathLength="1"
-      d="M 0,150 C 100,148 180,143 280,138 S 440,122 560,110 S 720,82 840,62 S 1000,28 1100,16 S 1170,10 1200,8"
-      stroke="white" stroke-opacity="0.4" stroke-width="2" fill="none"
+      d="M 0,130 C 50,130 100,105 150,105 S 300,142 350,142 S 530,80 580,80 S 750,150 800,150 S 970,55 1020,55 S 1170,130 1200,130"
+      stroke="white" stroke-opacity="0.12" stroke-width="1.5" fill="none"
       stroke-linecap="round" stroke-linejoin="round"/>
 
     <!-- Water fill below main wave -->
     <path class="preloader__water-fill"
-      d="M 0,150 C 100,148 180,143 280,138 S 440,122 560,110 S 720,82 840,62 S 1000,28 1100,16 S 1170,10 1200,8 L 1200,200 L 0,200 Z"
-      fill="white" fill-opacity="0.04"/>
+      d="M 0,130 C 50,130 100,105 150,105 S 300,142 350,142 S 530,80 580,80 S 750,150 800,150 S 970,55 1020,55 S 1170,130 1200,130 L 1200,200 L 0,200 Z"
+      fill="white" fill-opacity="0.02"/>
 
-    <!-- Foam spray dots near crest (appear late in animation) -->
-    <circle class="preloader__foam" cx="1050" cy="12" r="2" fill="white" opacity="0"/>
-    <circle class="preloader__foam" cx="1080" cy="8" r="1.5" fill="white" opacity="0"/>
-    <circle class="preloader__foam" cx="1110" cy="14" r="2.5" fill="white" opacity="0"/>
-    <circle class="preloader__foam" cx="1035" cy="20" r="1.8" fill="white" opacity="0"/>
-    <circle class="preloader__foam" cx="1095" cy="5" r="1.2" fill="white" opacity="0"/>
+    <!-- Foam spray dots near biggest crest -->
+    <circle class="preloader__foam" cx="980" cy="52" r="2" fill="white" opacity="0"/>
+    <circle class="preloader__foam" cx="1010" cy="48" r="1.5" fill="white" opacity="0"/>
+    <circle class="preloader__foam" cx="1040" cy="54" r="2.5" fill="white" opacity="0"/>
+    <circle class="preloader__foam" cx="965" cy="60" r="1.8" fill="white" opacity="0"/>
+    <circle class="preloader__foam" cx="1025" cy="45" r="1.2" fill="white" opacity="0"/>
   </svg>
 
   <!-- Stickman surfer (separate element, positioned by GSAP) -->
   <svg class="preloader__surfer absolute"
     style="width: clamp(40px, 5vw, 64px); bottom: 15%; left: 0;"
     viewBox="0 0 60 58" xmlns="http://www.w3.org/2000/svg"
-    fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    fill="none" stroke="white" stroke-opacity="0.15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <!-- Head -->
     <circle cx="30" cy="8" r="6"/>
     <!-- Torso (forward lean for surf crouch) -->

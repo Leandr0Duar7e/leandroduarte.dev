@@ -6,9 +6,10 @@
    Theme — Tailwind v4 CSS-based configuration
    ============================================ */
 @theme {
-  /* Colors — brutal B&W palette */
+  /* Colors — light palette inspired by joffreyspitzer/stefanvitasovic */
   --color-black: #000000;
   --color-white: #ffffff;
+  --color-surface: #f0efeb;
   --color-gray-50: #fafafa;
   --color-gray-100: #f5f5f5;
   --color-gray-200: #e5e5e5;
@@ -43,8 +44,8 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-surface);
+  color: var(--color-gray-900);
   overflow-x: hidden;
 }
 
@@ -53,8 +54,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::selection {
-  background-color: var(--color-white);
-  color: var(--color-black);
+  background-color: var(--color-gray-900);
+  color: var(--color-white);
 }
 
 /* ============================================

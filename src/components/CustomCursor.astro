@@ -1,9 +1,24 @@
 ---
-// Custom cursor with trailing effect (desktop only)
-// Logic handled by cursor.js — this is the DOM element
-// Ref: design-code-patterns.md §5 (Option A: lerp-based)
+// Custom cursor crosshair lines (desktop only)
+// Logic handled by cursor.js — sets --cursor-x / --cursor-y
+// Light lines during preloader (dark bg), dark lines after loaded (light bg)
 ---
 
-<div class="custom-cursor pointer-events-none fixed left-0 top-0 z-[9999] hidden h-5 w-5 rounded-full border-2 border-white/50 md:block"
-     style="transform: translate(calc(var(--cursor-x) * 100vw - 50%), calc(var(--cursor-y) * 100vh - 50%));">
+<!-- Horizontal line -->
+<div class="cursor-line pointer-events-none fixed left-0 z-[9999] hidden h-px w-full md:block"
+     style="top: calc(var(--cursor-y) * 100vh);">
 </div>
+<!-- Vertical line -->
+<div class="cursor-line pointer-events-none fixed top-0 z-[9999] hidden w-px h-full md:block"
+     style="left: calc(var(--cursor-x) * 100vw);">
+</div>
+
+<style>
+  .cursor-line {
+    background: rgba(255, 255, 255, 0.08);
+    transition: background 0.6s ease;
+  }
+  :global(html.loaded) .cursor-line {
+    background: rgba(0, 0, 0, 0.07);
+  }
+</style>

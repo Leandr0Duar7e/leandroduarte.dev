@@ -8,6 +8,7 @@ import gsap from 'gsap';
 
 export function initPreloader() {
   const numberEl = document.querySelector('.preloader__number');
+  const labelEl = document.querySelector('.preloader__label');
   const preloader = document.querySelector('.preloader');
   const surfer = document.querySelector('.preloader__surfer');
   const waveMain = document.querySelector('.preloader__wave-main');
@@ -18,13 +19,6 @@ export function initPreloader() {
   if (!preloader || !numberEl) return;
 
   // --- Initial states ---
-
-  // Hide wave lines (pathLength="1" trick)
-  if (waveMain) gsap.set(waveMain, { strokeDasharray: 1, strokeDashoffset: 1 });
-  if (waveBg) gsap.set(waveBg, { strokeDasharray: 1, strokeDashoffset: 1 });
-
-  // Hide water fill
-  if (waterFill) gsap.set(waterFill, { clipPath: 'inset(0 100% 0 0)' });
 
   // Surfer: start slightly left of viewport
   const surferWidth = surfer ? surfer.getBoundingClientRect().width : 0;
@@ -39,9 +33,19 @@ export function initPreloader() {
   const containerBottom = vh * 0.08;
   const containerHeight = vh * 0.30;
 
-  const tl = gsap.timeline({
-    onComplete: () => revealContent(preloader),
-  });
+  let revealed = false;
+  const tl = gsap.timeline();
+
+  // 0. Come-up entrance for label and number
+  const entranceEls = [labelEl, numberEl].filter(Boolean);
+  tl.to(entranceEls, {
+    y: 0,
+    duration: 0.6,
+    ease: 'power3.out',
+    stagger: 0.1,
+  }, 0);
+
+  const mainStart = 0.4; // start main animations after entrance slides up
 
   // 1. Counter 0→100 (stepped, digital feel)
   tl.to(counter, {
@@ -49,93 +53,153 @@ export function initPreloader() {
     duration: 3,
     ease: 'steps(14)',
     onUpdate: () => {
-      numberEl.textContent = Math.round(counter.value);
+      const v = Math.round(counter.value);
+      numberEl.textContent = v;
+      if (v >= 99 && !revealed) {
+        revealed = true;
+        tl.kill();
+        revealContent(preloader);
+      }
     },
-  }, 0);
+  }, mainStart);
 
-  // 2. Draw main wave (progressive reveal)
-  if (waveMain) {
-    tl.to(waveMain, {
-      strokeDashoffset: 0,
-      duration: 3,
-      ease: 'none',
-    }, 0);
-  }
+  // 2. Surfer follows actual wave path via getPointAtLength
+  if (surfer && waveMain) {
+    const totalLength = waveMain.getTotalLength();
 
-  // 3. Draw background wave (slightly faster)
-  if (waveBg) {
-    tl.to(waveBg, {
-      strokeDashoffset: 0,
-      duration: 2.8,
-      ease: 'none',
-    }, 0);
-  }
-
-  // 4. Reveal water fill
-  if (waterFill) {
-    tl.to(waterFill, {
-      clipPath: 'inset(0 0% 0 0)',
-      duration: 3,
-      ease: 'none',
-    }, 0);
-  }
-
-  // 5. Surfer follows wave profile
-  if (surfer) {
     tl.to(progress, {
       value: 1,
       duration: 3,
       ease: 'none',
       onUpdate: () => {
         const p = progress.value;
+        const len = p * totalLength;
 
-        // Horizontal position: left → right
-        const x = p * (vw - surferWidth - 16);
+        // Get exact position on the wave path
+        const point = waveMain.getPointAtLength(len);
 
-        // Wave Y profile (approximation of the SVG bezier curve)
-        // SVG viewBox: 0 0 1200 200; wave goes from y=150 to y=8
-        const waveY = 8 + 142 * Math.pow(1 - p, 0.85) + 4 * Math.sin(p * 5 * Math.PI);
+        // Convert SVG coords → viewport position
+        const x = (point.x / 1200) * vw - surferWidth / 2;
+        const bottomPx = containerBottom + ((200 - point.y) / 200) * containerHeight;
 
-        // Convert SVG Y → viewport bottom position
-        const fractionUp = (200 - waveY) / 200;
-        const bottomPx = containerBottom + fractionUp * containerHeight;
-
-        // Subtle tilt into the wave face (steeper = more tilt)
-        const tilt = -p * 10;
+        // Compute wave angle for natural tilt
+        const eps = totalLength * 0.005;
+        const p0 = waveMain.getPointAtLength(Math.max(0, len - eps));
+        const p1 = waveMain.getPointAtLength(Math.min(totalLength, len + eps));
+        const tilt = Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI) * 0.7;
 
         gsap.set(surfer, { x, bottom: bottomPx, rotation: tilt });
       },
-    }, 0);
+    }, mainStart);
   }
 
   // 6. Foam spray near crest (appears in final 20%)
   if (foamDots.length) {
     tl.to(foamDots, {
-      opacity: 0.5,
+      opacity: 0.15,
       y: 'random(-12, 6)',
       x: 'random(-6, 6)',
       duration: 0.5,
       stagger: 0.06,
       ease: 'power2.out',
-    }, 2.4);
+    }, mainStart + 2.4);
   }
 
   return tl;
 }
 
-function revealContent(preloader) {
-  gsap.fromTo(
-    preloader,
-    { clipPath: 'inset(0 0 0 0)' },
-    {
-      clipPath: 'inset(100% 0 0 0)',
-      duration: 1,
-      delay: 0.3,
-      ease: 'expo.inOut',
-      onComplete: () => {
-        preloader.style.display = 'none';
-        document.documentElement.classList.add('loaded');
-      },
+function buildShuffledGrid(w, h, pixelSize) {
+  const cols = Math.ceil(w / pixelSize);
+  const rows = Math.ceil(h / pixelSize);
+  const cells = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      cells.push([c * pixelSize, r * pixelSize]);
     }
-  );
+  }
+  for (let i = cells.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cells[i], cells[j]] = [cells[j], cells[i]];
+  }
+  return cells;
+}
+
+function pixelDissolve(ctx, cells, pixelSize, duration, ease, onComplete) {
+  const total = cells.length;
+  let cleared = 0;
+  const obj = { progress: 0 };
+  gsap.to(obj, {
+    progress: 1,
+    duration,
+    ease,
+    onUpdate: () => {
+      const target = Math.floor(obj.progress * total);
+      while (cleared < target) {
+        ctx.clearRect(cells[cleared][0], cells[cleared][1], pixelSize, pixelSize);
+        cleared++;
+      }
+    },
+    onComplete,
+  });
+}
+
+function revealContent(preloader) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const pixelSize = Math.max(18, Math.ceil(w / 50));
+
+  // --- Fullscreen black dissolve ---
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = w;
+  canvas.height = h;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, w, h);
+  canvas.style.cssText = 'position:fixed;inset:0;z-index:101;pointer-events:none;';
+  document.body.appendChild(canvas);
+
+  preloader.style.display = 'none';
+
+  const cells = buildShuffledGrid(w, h, pixelSize);
+
+  // --- Hero portrait pixelate-in (desktop only) ---
+  const portrait = document.querySelector('.hero-portrait');
+  let portraitCanvas = null;
+
+  if (portrait && portrait.offsetParent !== null) {
+    gsap.set(portrait, { opacity: 1 });
+
+    const inner = portrait.querySelector('[class*="aspect"]') || portrait.firstElementChild;
+    inner.style.position = 'relative';
+
+    const rect = inner.getBoundingClientRect();
+    const pSize = pixelSize;
+
+    portraitCanvas = document.createElement('canvas');
+    const pCtx = portraitCanvas.getContext('2d');
+    portraitCanvas.width = rect.width;
+    portraitCanvas.height = rect.height;
+    pCtx.fillStyle = '#f0efeb';
+    pCtx.fillRect(0, 0, rect.width, rect.height);
+    portraitCanvas.style.cssText = 'position:absolute;inset:0;z-index:10;pointer-events:none;';
+    inner.appendChild(portraitCanvas);
+
+    const pCells = buildShuffledGrid(rect.width, rect.height, pSize);
+
+    // Starts slightly after the fullscreen dissolve
+    gsap.delayedCall(1.15, () => {
+      pixelDissolve(pCtx, pCells, pSize, 1.2, 'power2.inOut', () => {
+        portraitCanvas.remove();
+      });
+    });
+  }
+
+  // --- Fullscreen dissolve (same timing) ---
+  // Trigger hero text early so typing starts while pixels are still clearing
+  gsap.delayedCall(0.8, () => {
+    document.documentElement.classList.add('loaded');
+  });
+  pixelDissolve(ctx, cells, pixelSize, 1.4, 'power2.inOut', () => {
+    canvas.remove();
+  });
 }

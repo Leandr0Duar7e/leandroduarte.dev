@@ -6,21 +6,21 @@ import { Image } from 'astro:assets';
 import heroPortrait from '../assets/images/hero-portrait.jpg';
 ---
 
-<section id="hero" data-section-theme="dark" class="relative min-h-screen overflow-hidden">
+<section id="hero" data-section-theme="light" class="relative min-h-screen overflow-hidden">
   <!-- Giant decorative numbers (ghost layer) — deliberate design elements -->
   <div class="pointer-events-none select-none absolute inset-0 z-0" aria-hidden="true">
-    <span class="giant-number absolute -bottom-[8%] -right-[2%] text-[clamp(18rem,45vw,55rem)] leading-[0.8] font-bold text-white/[0.04] opacity-0">5</span>
-    <span class="giant-number absolute top-[5%] -left-[3%] text-[clamp(14rem,35vw,45rem)] leading-[0.8] font-bold text-white/[0.04] opacity-0">600</span>
+    <span class="giant-number absolute -bottom-[8%] -right-[2%] text-[clamp(18rem,45vw,55rem)] leading-[0.8] font-bold text-black/[0.06] opacity-0">5</span>
+    <span class="giant-number absolute top-[5%] -left-[3%] text-[clamp(14rem,35vw,45rem)] leading-[0.8] font-bold text-black/[0.06] opacity-0">600</span>
   </div>
 
   <!-- Content -->
   <div class="relative z-10 grid min-h-screen grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-12 px-8 md:px-16 lg:px-24">
     <!-- Text column -->
     <div class="py-24 md:py-0">
-      <h1 class="hero-title text-[clamp(3.5rem,12vw,10rem)] font-bold leading-[0.85] tracking-[-0.03em]">
+      <h1 class="hero-title invisible text-[clamp(3.5rem,12vw,10rem)] font-bold leading-[0.85] tracking-[-0.03em]">
         Leandro<br />Duarte
       </h1>
-      <p class="hero-subtitle mt-8 max-w-lg text-[clamp(1rem,1.8vw,1.25rem)] text-white/40 leading-relaxed opacity-0 translate-y-5">
+      <p class="hero-subtitle mt-8 max-w-lg text-[clamp(1rem,1.8vw,1.25rem)] text-black/40 leading-relaxed opacity-0 translate-y-5">
         Portuguese founder. Builder. From selling vegetables to shipping AI.
       </p>
 
@@ -28,25 +28,25 @@ import heroPortrait from '../assets/images/hero-portrait.jpg';
       <div class="hero-stats mt-16 md:mt-20 flex flex-wrap gap-10 md:gap-14 lg:gap-20">
         <div class="hero-stat opacity-0 translate-y-8">
           <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">5</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">ventures</span>
+          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">ventures</span>
         </div>
         <div class="hero-stat opacity-0 translate-y-8">
           <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">1</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">exit at 20</span>
+          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">exit at 20</span>
         </div>
         <div class="hero-stat opacity-0 translate-y-8">
           <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">600k</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">views</span>
+          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">views</span>
         </div>
         <div class="hero-stat opacity-0 translate-y-8">
           <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight">3:34</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-white/25">marathon</span>
+          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">marathon</span>
         </div>
       </div>
     </div>
 
     <!-- Portrait column — substantial visual presence -->
-    <div class="hero-portrait hidden md:block w-72 lg:w-96 opacity-0">
+    <div class="hero-portrait hidden md:block w-72 lg:w-96 opacity-0 md:-translate-x-20 lg:-translate-x-32">
       <div class="aspect-[3/4] overflow-hidden">
         <Image
           src={heroPortrait}
@@ -61,6 +61,6 @@ import heroPortrait from '../assets/images/hero-portrait.jpg';
 
   <!-- Scroll indicator -->
   <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block">
-    <span class="scroll-hint text-[10px] uppercase tracking-[0.3em] text-white/15">scroll</span>
+    <span class="scroll-hint text-[10px] uppercase tracking-[0.3em] text-black/15">scroll</span>
   </div>
 </section>
