@@ -54,31 +54,38 @@ export function initTimeline() {
   if (earthMover) {
     const stickyContainer = container.querySelector('.sticky');
 
+    // Helper: position earthMover at a given progress (0–1) along the arc
+    function positionOnArc(t) {
+      const pathEl = document.getElementById('timeline-arc');
+      const svgEl = pathEl?.closest('svg');
+      if (!pathEl || !svgEl || !stickyContainer) return;
+
+      const point = pathEl.getPointAtLength(t * pathEl.getTotalLength());
+
+      const svgRect = svgEl.getBoundingClientRect();
+      const vb = svgEl.viewBox.baseVal;
+      const containerRect = stickyContainer.getBoundingClientRect();
+
+      const screenX = svgRect.left + (point.x / vb.width) * svgRect.width;
+      const screenY = svgRect.top + (point.y / vb.height) * svgRect.height;
+
+      const localX = screenX - containerRect.left;
+      const localY = screenY - containerRect.top;
+
+      gsap.set(earthMover, {
+        x: localX - earthMover.offsetWidth / 2,
+        y: localY - earthMover.offsetHeight,
+      });
+    }
+
+    // Set correct initial position before any scroll
+    positionOnArc(0);
+
     tl.to({ progress: 0 }, {
       progress: 1,
       ease: 'none',
       onUpdate: function () {
-        const pathEl = document.getElementById('timeline-arc');
-        const svgEl = pathEl?.closest('svg');
-        if (!pathEl || !svgEl || !stickyContainer) return;
-
-        const t = this.progress();
-        const point = pathEl.getPointAtLength(t * pathEl.getTotalLength());
-
-        const svgRect = svgEl.getBoundingClientRect();
-        const vb = svgEl.viewBox.baseVal;
-        const containerRect = stickyContainer.getBoundingClientRect();
-
-        const screenX = svgRect.left + (point.x / vb.width) * svgRect.width;
-        const screenY = svgRect.top + (point.y / vb.height) * svgRect.height;
-
-        const localX = screenX - containerRect.left;
-        const localY = screenY - containerRect.top;
-
-        gsap.set(earthMover, {
-          x: localX - earthMover.offsetWidth / 2,
-          y: localY - earthMover.offsetHeight,
-        });
+        positionOnArc(this.progress());
       },
     }, 0);
   }
