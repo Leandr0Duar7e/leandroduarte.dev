@@ -172,6 +172,10 @@ noscript ~ .hero-stat {
     scroll-behavior: auto !important;
   }
 
+  .cursor-trail-canvas {
+    display: none !important;
+  }
+
   /* Show all GSAP-hidden elements immediately */
   .hero-subtitle,
   .hero-stat,

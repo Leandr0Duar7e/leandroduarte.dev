@@ -12,6 +12,7 @@ import { initPreloader } from './preloader.js';
 import { initSplitTextReveals } from './splittext-reveals.js';
 import { initTextReading } from './text-reading.js';
 import { initCursor } from './cursor.js';
+import { initCursorTrail } from './cursor-trail.js';
 import { initScrollProgress } from './scroll-progress.js';
 import { initCube } from './cube.js';
 import { initNavTheme } from './nav-theme.js';
@@ -45,3 +46,4 @@ initVideoAutoplay();
 
 // 7. Cursor (desktop only)
 initCursor();
+initCursorTrail();
