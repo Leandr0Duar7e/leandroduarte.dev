@@ -58,9 +58,9 @@ export function initPreloader() {
       if (v >= 99 && !revealed) {
         revealed = true;
         const p = progress.value;
-        const w = W(), h = H();
-        const groundY = h * 0.75;
-        const figX = 30 + p * (w - 60);
+        const cw = W(), ch = H();
+        const groundY = ch * 0.75;
+        const figX = 30 + p * (cw - 60);
         const rocketProgress = (p - 0.72) / 0.28;
         let baseLiftY = 0;
         if (rocketProgress > 0.15) {
@@ -70,9 +70,19 @@ export function initPreloader() {
         const canvasRect = canvas.getBoundingClientRect();
         const screenX = canvasRect.left + figX;
         const screenY = canvasRect.top + groundY - baseLiftY;
+
+        // Compute instantaneous velocities (dp/dt = 1/mainDuration)
+        const dpdt = 1 / mainDuration;
+        const vx = (cw - 60) * dpdt; // horizontal px/s
+        // dy/dt of liftY: d/dt[liftP³ × 500] = 3×liftP²×500 × dliftP/dt
+        // dliftP/dt = (1/0.85) × (1/0.28) × dpdt
+        const dliftPdt = dpdt / (0.85 * 0.28);
+        const liftP = rocketProgress > 0.15 ? (rocketProgress - 0.15) / 0.85 : 0;
+        const vy = 3 * liftP * liftP * 500 * dliftPdt; // upward px/s
+
         tl.kill();
         cancelAnimationFrame(rafId);
-        revealContent(preloader, { screenX, screenY });
+        revealContent(preloader, { screenX, screenY, vx, vy });
       }
     },
   }, mainStart);
@@ -820,20 +830,20 @@ function pixelDissolve(ctx, cells, pixelSize, duration, ease, onComplete) {
 }
 
 function animateRocketExit(ctx, canvas, state, w, h) {
-  const { screenX, screenY } = state;
+  const { screenX, screenY, vx, vy } = state;
   const startTime = performance.now();
-  const speed = 200;
-  const accel = 120;
+  const accelY = 80; // gentle additional upward acceleration
 
   function tick() {
-    const elapsed = (performance.now() - startTime) / 1000;
-    const rocketY = screenY - (speed * elapsed + 0.5 * accel * elapsed * elapsed);
+    const t = (performance.now() - startTime) / 1000;
+    const rx = screenX + vx * t;
+    const ry = screenY - (vy * t + 0.5 * accelY * t * t);
 
-    if (rocketY < -100) { canvas.remove(); return; }
+    if (ry < -100) { canvas.remove(); return; }
 
     ctx.clearRect(0, 0, w, h);
     const shakeX = (Math.random() - 0.5) * 2;
-    drawRocketAt(ctx, screenX + shakeX, rocketY, 1);
+    drawRocketAt(ctx, rx + shakeX, ry, 1);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
