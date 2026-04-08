@@ -209,28 +209,89 @@ function drawFigure(ctx, figX, nominalGroundY, p, w, h) {
 function drawWalker(ctx, x, gy, t, cycleDur, legAngle, figScale) {
   const s = figScale;
   const cycle = (t / cycleDur) * Math.PI * 2;
-  const legLen = 28 * s, thighLen = 15 * s, shinLen = 15 * s;
-  const armLen = 12 * s, forearmLen = 10 * s, spineLen = 20 * s, headR = 5 * s;
-  const lean = cycleDur < 0.5 ? 0.15 : 0.05;
+  const thighLen = 15 * s, shinLen = 14 * s;
+  const armLen = 11 * s, forearmLen = 9 * s, spineLen = 20 * s, headR = 5 * s;
 
-  const hipX = x, hipY = gy - legLen + Math.abs(Math.sin(cycle)) * 2 * s;
+  // Double-bounce: hips dip twice per full stride (lowest at each foot contact)
+  const bounce = -Math.abs(Math.cos(cycle)) * 3.0 * s;
+  const standHeight = (thighLen + shinLen) * 0.92;
+  const hipX = x;
+  const hipY = gy - standHeight + bounce;
+
+  // Forward lean — body tilts into direction of travel
+  const lean = 0.15;
   const shoulderX = hipX + Math.sin(lean) * spineLen;
   const shoulderY = hipY - Math.cos(lean) * spineLen;
   const headX = shoulderX + Math.sin(lean) * (headR + 2);
   const headY = shoulderY - headR - 2 * s;
 
+  // Subtle shoulder counter-rotation
+  const shoulderRot = Math.sin(cycle) * 0.04;
+
+  // Head
   ctx.lineWidth = 2 * s;
   ctx.beginPath(); ctx.arc(headX, headY, headR, 0, Math.PI * 2); ctx.stroke();
+  // Spine
   ctx.lineWidth = 2.2 * s;
   line(ctx, hipX, hipY, shoulderX, shoulderY);
 
-  const legSwingRad = (legAngle * Math.PI) / 180;
-  drawLeg(ctx, hipX, hipY, Math.sin(cycle) * legSwingRad, Math.max(0, -Math.sin(cycle - 0.5)) * 1.2, thighLen, shinLen, s);
-  drawLeg(ctx, hipX, hipY, Math.sin(cycle + Math.PI) * legSwingRad, Math.max(0, -Math.sin(cycle + Math.PI - 0.5)) * 1.2, thighLen, shinLen, s);
+  // ── Legs with IK-style foot planting ──
+  const stride = 11 * s;   // half-stride reach
+  const liftH = 7 * s;     // max foot lift height
+  const fwdBias = 6 * s;   // shift entire stride forward (walking RIGHT)
 
-  const armSwingRad = legSwingRad * 0.5;
-  drawArm(ctx, shoulderX, shoulderY, Math.sin(cycle + Math.PI) * armSwingRad, armLen, forearmLen, s);
-  drawArm(ctx, shoulderX, shoulderY, Math.sin(cycle) * armSwingRad, armLen, forearmLen, s);
+  for (let leg = 0; leg < 2; leg++) {
+    const phase = cycle + leg * Math.PI;
+    const swing = Math.sin(phase);       // -1 to 1
+    const lift  = Math.max(0, Math.sin(phase)); // only lift during forward swing
+
+    // Foot target: biased forward so front reach > back reach
+    const footX = hipX + fwdBias + swing * stride;
+    const footY = gy - lift * liftH;
+
+    // IK solve: thigh + shin to reach foot
+    const dx = footX - hipX;
+    const dy = footY - hipY;
+    const dist = Math.min(Math.sqrt(dx * dx + dy * dy), thighLen + shinLen - 0.5);
+    const angle = Math.atan2(dx, dy);
+
+    // Law of cosines for knee bend
+    const cosKnee = (thighLen * thighLen + shinLen * shinLen - dist * dist) / (2 * thighLen * shinLen);
+    const kneeBend = Math.acos(Math.max(-1, Math.min(1, cosKnee)));
+    const cosHip = (thighLen * thighLen + dist * dist - shinLen * shinLen) / (2 * thighLen * dist);
+    const hipAngle = Math.acos(Math.max(-1, Math.min(1, cosHip)));
+
+    const thighAngle = angle - hipAngle;
+    const kneeX = hipX + Math.sin(thighAngle) * thighLen;
+    const kneeY = hipY + Math.cos(thighAngle) * thighLen;
+
+    ctx.lineWidth = 2 * s;
+    line(ctx, hipX, hipY, kneeX, kneeY);
+    ctx.lineWidth = 1.8 * s;
+    line(ctx, kneeX, kneeY, footX, footY);
+  }
+
+  // ── Arms: counter-swing to opposite leg ──
+  for (let arm = 0; arm < 2; arm++) {
+    const phase = cycle + arm * Math.PI + Math.PI; // opposite to same-side leg
+    const armSwing = Math.sin(phase) * 0.45;
+    // Elbow bends more when arm swings back
+    const elbowBend = 0.3 + Math.max(0, -Math.sin(phase)) * 0.6;
+
+    const sX = shoulderX + (arm === 0 ? -1 : 1) * shoulderRot * 3;
+    const sY = shoulderY;
+
+    const elbowX = sX + Math.sin(armSwing) * armLen;
+    const elbowY = sY + Math.cos(armSwing) * armLen;
+    const foreAngle = armSwing + elbowBend;
+    const handX = elbowX + Math.sin(foreAngle) * forearmLen;
+    const handY = elbowY + Math.cos(foreAngle) * forearmLen;
+
+    ctx.lineWidth = 1.8 * s;
+    line(ctx, sX, sY, elbowX, elbowY);
+    ctx.lineWidth = 1.6 * s;
+    line(ctx, elbowX, elbowY, handX, handY);
+  }
 }
 
 function drawLeg(ctx, hipX, hipY, swingAngle, kneeKick, thighLen, shinLen, s) {
