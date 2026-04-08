@@ -20,6 +20,9 @@ docs/screenshots/
 docs/february26CV.pdf
 test-results/
 
+# Python
+.venv/
+
 # OS
 .DS_Store
 Thumbs.db
