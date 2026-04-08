@@ -1,8 +1,15 @@
 /**
- * Parallax scroll system — multi-technique, per-section character
- * Every element animates continuously from viewport entry to exit.
- * Elements reach their "correct" position at viewport center.
- * Movement stops only when user stops scrolling.
+ * Parallax scroll system — "Fixed Stage, Floating Content"
+ *
+ * Design rules:
+ * 1. Each section triggers from the SECTION element (not individual children)
+ *    so all elements move in lockstep — no stagger or jump between siblings.
+ * 2. xPercent values stay ≤ 15-20 to keep content readable and on-screen.
+ *    The "floating" effect comes from yPercent (vertical travel) + scale + rotation.
+ * 3. fromTo values are symmetric around 0 so midpoint = natural CSS position.
+ *    That midpoint IS the "hold" zone where users read content.
+ * 4. Timeline section (#timeline) is NOT touched — it has its own scroll system.
+ * 5. All fromTo calls use immediateRender: false to prevent jump on init.
  */
 
 import gsap from 'gsap';
@@ -11,12 +18,22 @@ import { lenis } from './smooth-scroll.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Shared trigger config — full viewport traverse for all elements
-const FULL = { start: 'top bottom', end: 'bottom top', scrub: true };
+const isMobile = window.innerWidth < 768;
+const I = isMobile ? 0.4 : 1;
+const IX = isMobile ? 0 : 1;
+
+// scrub: true = instant tracking, zero lag. Lenis (duration 0.4, linear easing)
+// provides all the smoothing. Any scrub > 0 causes visible catch-up on stop.
+const SCRUB = true;
+const FULL = { start: 'top bottom', end: 'bottom top', scrub: SCRUB };
+
+// Helper: gsap.fromTo with immediateRender: false to prevent init jump
+function ft(target, fromVars, toVars) {
+  return gsap.fromTo(target, { ...fromVars, immediateRender: false }, toVars);
+}
 
 export function initParallax() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.innerWidth < 768) return;
 
   function setup() {
     gsap.delayedCall(2, () => {
@@ -43,7 +60,7 @@ export function initParallax() {
   }
 }
 
-// ── Hero: pin + scale + rotation + ghost number spread ──────────────
+// ── Hero ──────────────────────────────────────────────────────────────
 
 function heroParallax() {
   const hero = document.querySelector('#hero');
@@ -56,122 +73,101 @@ function heroParallax() {
   const scrollHint = hero.querySelector('.scroll-hint');
   const giantNumbers = gsap.utils.toArray('.giant-number');
 
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: hero,
-      start: 'top top',
-      end: '+=80%',
-      pin: true,
-      scrub: true,
-      anticipatePin: 1,
-    },
-  });
+  const heroTrigger = { start: 'top top', end: 'bottom top', scrub: SCRUB };
 
   if (title) {
-    tl.fromTo(title, {
-      yPercent: 0, scale: 1,
+    ft(title, {
+      yPercent: 0, xPercent: 0, scale: 1,
     }, {
-      yPercent: -10, scale: 1.12,
+      yPercent: -80 * I, xPercent: 15 * IX, scale: 1 + 0.3 * I,
       ease: 'none',
       transformOrigin: 'left center',
-    }, 0);
+      scrollTrigger: { trigger: hero, ...heroTrigger },
+    });
   }
 
   if (subtitle) {
-    tl.fromTo(subtitle, { yPercent: 0 }, {
-      yPercent: -18, ease: 'none',
-    }, 0);
+    ft(subtitle, {
+      yPercent: 0, xPercent: 0,
+    }, {
+      yPercent: -110 * I, xPercent: 12 * IX,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, ...heroTrigger },
+    });
   }
 
   if (statsContainer) {
-    tl.fromTo(statsContainer, { yPercent: 0 }, {
-      yPercent: -15, ease: 'none',
-    }, 0);
+    ft(statsContainer, {
+      yPercent: 0, xPercent: 0, scale: 1,
+    }, {
+      yPercent: -90 * I, xPercent: 10 * IX, scale: 1 - 0.2 * I,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, ...heroTrigger },
+    });
   }
 
   if (portrait) {
-    tl.fromTo(portrait, {
-      yPercent: 0, scale: 1, rotation: 0,
+    ft(portrait, {
+      yPercent: 0, xPercent: 0, scale: 1, rotation: 0,
     }, {
-      yPercent: -14, scale: 0.94, rotation: 1.5,
+      yPercent: -60 * I, xPercent: 10 * IX, scale: 0.7, rotation: 6 * I,
       ease: 'none',
-    }, 0);
+      scrollTrigger: { trigger: hero, ...heroTrigger },
+    });
   }
 
   if (scrollHint) {
-    tl.fromTo(scrollHint, { opacity: 1 }, {
-      opacity: 0, ease: 'none', duration: 0.3,
-    }, 0);
+    ft(scrollHint, { opacity: 1 }, {
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: '+=15%', scrub: SCRUB },
+    });
   }
 
-  if (giantNumbers.length >= 2) {
-    tl.fromTo(giantNumbers[1], {
-      xPercent: 0, yPercent: 0, scale: 1,
+  giantNumbers.forEach((el, i) => {
+    ft(el, {
+      yPercent: 0, xPercent: 0, scale: 1,
     }, {
-      xPercent: -20, yPercent: -10, scale: 1.22,
+      yPercent: -50 * I, xPercent: (8 + i * 5) * IX, scale: 1 + 0.4 * I,
       ease: 'none',
-    }, 0);
-    tl.fromTo(giantNumbers[0], {
-      xPercent: 0, yPercent: 0, scale: 1,
-    }, {
-      xPercent: 15, yPercent: 8, scale: 1.18,
-      ease: 'none',
-    }, 0);
-  }
+      scrollTrigger: { trigger: hero, ...heroTrigger },
+    });
+  });
 }
 
-// ── Projects: alternating horizontal drift + depth images ───────────
+// ── Projects ──────────────────────────────────────────────────────────
 
 function projectsParallax() {
   const section = document.querySelector('#projects');
   if (!section) return;
 
-  // Section heading — diagonal drift
+  // Projects is visible on load (right below hero), so we use `to` instead
+  // of `fromTo` — elements start at natural CSS position and only move as
+  // the user scrolls. Values are moderate since there's no positive starting
+  // offset to balance — movement is one-directional only.
+  // Trigger starts when section top hits viewport top — zero progress at load
+  const projTrigger = { start: 'top top', end: 'bottom top', scrub: SCRUB };
+
   const heading = section.querySelector('h2');
   if (heading) {
-    gsap.fromTo(heading, {
-      yPercent: 20, xPercent: 4,
-    }, {
-      yPercent: -20, xPercent: -4,
+    gsap.to(heading, {
+      yPercent: -20 * I,
       ease: 'none',
-      scrollTrigger: { trigger: heading, ...FULL },
+      scrollTrigger: { trigger: section, ...projTrigger },
     });
   }
 
-  // Cards — alternating horizontal direction, continuous
   gsap.utils.toArray('.project-card').forEach((card, i) => {
-    const dir = i % 2 === 0 ? 1 : -1;
-    gsap.fromTo(card, {
-      yPercent: 5, xPercent: 3 * dir,
-    }, {
-      yPercent: -5, xPercent: -3 * dir,
+    const d = 1 + i * 0.08;
+    gsap.to(card, {
+      yPercent: -15 * I * d,
       ease: 'none',
-      scrollTrigger: { trigger: card, ...FULL },
-    });
-  });
-
-  // Images — counter-drift against parent card (depth layer)
-  section.querySelectorAll('.project-card [class*="aspect-"]').forEach((el) => {
-    gsap.fromTo(el, {
-      yPercent: 4, xPercent: -2,
-    }, {
-      yPercent: -4, xPercent: 2,
-      ease: 'none',
-      scrollTrigger: { trigger: el.closest('.project-card'), ...FULL },
-    });
-  });
-
-  // Stat numbers — continuous scale through viewport
-  section.querySelectorAll('.project-card .font-bold').forEach((el) => {
-    gsap.fromTo(el, { scale: 0.92 }, {
-      scale: 1.03,
-      ease: 'none',
-      scrollTrigger: { trigger: el.closest('.project-card'), ...FULL },
+      scrollTrigger: { trigger: section, ...projTrigger },
     });
   });
 }
 
-// ── Current Chapter: convergence (columns meet from opposite sides) ─
+// ── Current Chapter ───────────────────────────────────────────────────
 
 function currentParallax() {
   const section = document.querySelector('#current');
@@ -179,10 +175,10 @@ function currentParallax() {
 
   const heading = section.querySelector('h2');
   if (heading) {
-    gsap.fromTo(heading, {
-      xPercent: -8, yPercent: 12,
+    ft(heading, {
+      yPercent: 30 * I, xPercent: -15 * IX,
     }, {
-      xPercent: 4, yPercent: -12,
+      yPercent: -30 * I, xPercent: 8 * IX,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
@@ -190,10 +186,10 @@ function currentParallax() {
 
   const arc = section.querySelector('.flex.flex-wrap');
   if (arc) {
-    gsap.fromTo(arc, {
-      yPercent: 8, rotation: -0.8,
+    ft(arc, {
+      yPercent: 25 * I,
     }, {
-      yPercent: -8, rotation: 0.3,
+      yPercent: -25 * I,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
@@ -204,39 +200,38 @@ function currentParallax() {
   const imageCol = revealEls[1];
 
   if (textCol) {
-    gsap.fromTo(textCol, {
-      xPercent: -5, yPercent: 4,
+    ft(textCol, {
+      xPercent: -20 * IX, yPercent: 30 * I,
     }, {
-      xPercent: 2, yPercent: -4,
+      xPercent: 5 * IX, yPercent: -30 * I,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
   }
 
   if (imageCol) {
-    gsap.fromTo(imageCol, {
-      xPercent: 5, yPercent: 6,
+    ft(imageCol, {
+      xPercent: 20 * IX, yPercent: 30 * I,
     }, {
-      xPercent: -2, yPercent: -4,
+      xPercent: -5 * IX, yPercent: -30 * I,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
   }
 
-  // "Next: founder." — scale + rotation, continuous
   const nextText = section.querySelector('.tracking-tight');
   if (nextText) {
-    gsap.fromTo(nextText, {
-      scale: 0.88, rotation: -1,
+    ft(nextText, {
+      scale: 0.7, yPercent: 35 * I,
     }, {
-      scale: 1.04, rotation: 0.3,
+      scale: 1.05, yPercent: -20 * I,
       ease: 'none',
-      scrollTrigger: { trigger: nextText, ...FULL },
+      scrollTrigger: { trigger: section, ...FULL },
     });
   }
 }
 
-// ── Personal / FAQ: alternating left/right entry ────────────────────
+// ── Personal / FAQ ────────────────────────────────────────────────────
 
 function personalParallax() {
   const section = document.querySelector('#personal');
@@ -245,51 +240,48 @@ function personalParallax() {
   const faqHeadings = section.querySelectorAll('h2');
   const faqLabel = faqHeadings[faqHeadings.length - 1];
   if (faqLabel) {
-    gsap.fromTo(faqLabel, {
-      yPercent: 10, xPercent: 6,
+    ft(faqLabel, {
+      yPercent: 40 * I, xPercent: -20 * IX, rotation: -2,
     }, {
-      yPercent: -10, xPercent: -2,
+      yPercent: -40 * I, xPercent: 20 * IX, rotation: 1,
       ease: 'none',
       scrollTrigger: { trigger: faqLabel, ...FULL },
     });
   }
 
-  // FAQ blocks — alternating horizontal, continuous through viewport
   section.querySelectorAll('.faq-block').forEach((block, i) => {
-    const dir = i % 2 === 0 ? -1 : 1;
-    gsap.fromTo(block, {
-      yPercent: 5, xPercent: 4 * dir,
+    const d = 1 + i * 0.1;
+    ft(block, {
+      yPercent: 40 * I * d, xPercent: -18 * IX, scale: 0.9, rotation: -1.5,
     }, {
-      yPercent: -5, xPercent: -2 * dir,
+      yPercent: -40 * I * d, xPercent: 18 * IX, scale: 1, rotation: 0.5,
       ease: 'none',
       scrollTrigger: { trigger: block, ...FULL },
     });
   });
 
-  // FAQ images — depth + scale, continuous
   section.querySelectorAll('.faq-block [class*="aspect-"]').forEach((el) => {
-    gsap.fromTo(el, {
-      yPercent: 10, scale: 0.95,
+    ft(el, {
+      yPercent: 20 * I, scale: 0.82,
     }, {
-      yPercent: -8, scale: 1.02,
+      yPercent: -20 * I, scale: 1.04,
       ease: 'none',
       scrollTrigger: { trigger: el.closest('.faq-block'), ...FULL },
     });
   });
 
-  // FAQ titles — scale + rotation, continuous
   section.querySelectorAll('.faq-block h3').forEach((h3) => {
-    gsap.fromTo(h3, {
-      scale: 0.96, rotation: -0.5,
+    ft(h3, {
+      scale: 0.85, rotation: -1,
     }, {
-      scale: 1.01, rotation: 0.2,
+      scale: 1.05, rotation: 0.5,
       ease: 'none',
       scrollTrigger: { trigger: h3.closest('.faq-block'), ...FULL },
     });
   });
 }
 
-// ── Education: staggered depth rows ─────────────────────────────────
+// ── Education ─────────────────────────────────────────────────────────
 
 function educationParallax() {
   const section = document.querySelector('#education');
@@ -297,10 +289,10 @@ function educationParallax() {
 
   const heading = section.querySelector('h2');
   if (heading) {
-    gsap.fromTo(heading, {
-      xPercent: -10, yPercent: 8,
+    ft(heading, {
+      yPercent: 50 * I, xPercent: 20 * IX, scale: 0.75, rotation: 3,
     }, {
-      xPercent: 3, yPercent: -8,
+      yPercent: -40 * I, xPercent: -15 * IX, scale: 1.08, rotation: -1,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
@@ -308,59 +300,59 @@ function educationParallax() {
 
   const subtitle = section.querySelector('h2 + p');
   if (subtitle) {
-    gsap.fromTo(subtitle, {
-      xPercent: 6, yPercent: 5,
+    ft(subtitle, {
+      yPercent: 40 * I, xPercent: 15 * IX,
     }, {
-      xPercent: -2, yPercent: -5,
+      yPercent: -30 * I, xPercent: -10 * IX,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
   }
 
-  // Credential rows — progressively increasing parallax
   const rows = section.querySelectorAll('.divide-y > div');
   rows.forEach((row, i) => {
-    const depth = 2 + Math.min(i, 4);
-    gsap.fromTo(row, { yPercent: depth }, {
-      yPercent: -depth,
+    const depth = 1 + i * 0.2;
+    ft(row, {
+      yPercent: 30 * I * depth, xPercent: 10 * IX * depth,
+    }, {
+      yPercent: -30 * I * depth, xPercent: -8 * IX * depth,
       ease: 'none',
       scrollTrigger: { trigger: row, ...FULL },
     });
   });
 
-  // Row titles — continuous scale
   rows.forEach((row) => {
     const h3 = row.querySelector('h3');
     if (h3) {
-      gsap.fromTo(h3, { scale: 0.97 }, {
-        scale: 1.01,
+      ft(h3, { scale: 0.88 }, {
+        scale: 1.05,
         ease: 'none',
         scrollTrigger: { trigger: row, ...FULL },
       });
     }
   });
 
-  // Year spans — continuous horizontal slide
   section.querySelectorAll('.tabular-nums').forEach((el) => {
-    gsap.fromTo(el, { xPercent: -5 }, {
-      xPercent: 2,
+    ft(el, { xPercent: 15 * IX }, {
+      xPercent: -8 * IX,
       ease: 'none',
       scrollTrigger: { trigger: el.closest('[data-reveal]') || el.parentElement, ...FULL },
     });
   });
 
-  // KTH sidebar image — deep vertical parallax
   const sidebar = section.querySelector('.sticky');
   if (sidebar) {
-    gsap.fromTo(sidebar, { yPercent: 6 }, {
-      yPercent: -10,
+    ft(sidebar, {
+      yPercent: 25 * I, rotation: 2, scale: 0.9,
+    }, {
+      yPercent: -35 * I, rotation: -1, scale: 1.03,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
   }
 }
 
-// ── Contact: scale crescendo + link cascade ─────────────────────────
+// ── Contact ───────────────────────────────────────────────────────────
 
 function contactParallax() {
   const section = document.querySelector('#contact');
@@ -368,10 +360,10 @@ function contactParallax() {
 
   const headline = section.querySelector('h2');
   if (headline) {
-    gsap.fromTo(headline, {
-      scale: 0.88, rotation: -1.5,
+    ft(headline, {
+      scale: 0.5, yPercent: 60 * I, rotation: -4,
     }, {
-      scale: 1.03, rotation: 0.5,
+      scale: 1.12, yPercent: -30 * I, rotation: 1.5,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
@@ -379,22 +371,22 @@ function contactParallax() {
 
   const subtitle = section.querySelector('h2 + p');
   if (subtitle) {
-    gsap.fromTo(subtitle, {
-      xPercent: 15,
+    ft(subtitle, {
+      yPercent: 50 * I, xPercent: -20 * IX,
     }, {
-      xPercent: -3,
+      yPercent: -25 * I, xPercent: 10 * IX,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
   }
 
-  // Links — staggered cascade, continuous
   const links = section.querySelectorAll('.space-y-3 a');
   links.forEach((link, i) => {
-    gsap.fromTo(link, {
-      xPercent: 8 + i * 4,
+    const d = 1 + i * 0.25;
+    ft(link, {
+      yPercent: 35 * I * d, xPercent: -12 * IX * d,
     }, {
-      xPercent: -(2 + i),
+      yPercent: -20 * I * d, xPercent: 8 * IX * d,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
@@ -402,32 +394,34 @@ function contactParallax() {
 
   const footer = section.querySelector('.mt-auto');
   if (footer) {
-    gsap.fromTo(footer, {
-      yPercent: 20,
+    ft(footer, {
+      yPercent: 45 * I, xPercent: -10 * IX,
     }, {
-      yPercent: -5,
+      yPercent: -15 * I, xPercent: 8 * IX,
       ease: 'none',
       scrollTrigger: { trigger: section, ...FULL },
     });
   }
 }
 
-// ── Global: velocity-based skewY ────────────────────────────────────
+// ── Global: velocity-based skewY ──────────────────────────────────────
 
 function initVelocitySkew() {
   if (!lenis) return;
 
   const targets = gsap.utils.toArray(
-    '.project-card, .faq-block, #education .divide-y > div, #contact h2'
+    '#education .divide-y > div, #contact h2'
   );
   if (!targets.length) return;
 
   const setters = targets.map((el) => gsap.quickSetter(el, 'skewY', 'deg'));
-  const clamp = gsap.utils.clamp(-2, 2);
+  const maxSkew = isMobile ? 1.5 : 3;
+  const clamp = gsap.utils.clamp(-maxSkew, maxSkew);
+  const multiplier = isMobile ? 0.012 : 0.02;
   let currentSkew = 0;
 
   gsap.ticker.add(() => {
-    const targetSkew = clamp(lenis.velocity * 0.013);
+    const targetSkew = clamp(lenis.velocity * multiplier);
     currentSkew += (targetSkew - currentSkew) * 0.1;
     if (Math.abs(currentSkew) > 0.01) {
       setters.forEach((set) => set(currentSkew));

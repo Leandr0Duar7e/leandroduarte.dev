@@ -92,31 +92,22 @@ function runHeroSequence() {
 }
 
 function initScrollReveals() {
-  // Generic scroll-triggered fade-up for elements with data-reveal
-  gsap.utils.toArray('[data-reveal]').forEach((el) => {
-    gsap.from(el, {
-      opacity: 0,
-      y: 50,
-      duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 85%',
-        toggleActions: 'play none none none',
-      },
-    });
-  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Project cards and FAQ blocks — fade up on scroll
-  gsap.utils.toArray('.project-card, .faq-block').forEach((el) => {
+  // Opacity-only reveals — parallax.js handles all positional movement.
+  // Using only opacity avoids transform conflicts / position jumps.
+  const revealTargets = gsap.utils.toArray(
+    '[data-reveal], .project-card, .faq-block'
+  );
+
+  revealTargets.forEach((el) => {
     gsap.from(el, {
       opacity: 0,
-      y: 60,
       duration: 0.8,
-      ease: 'power3.out',
+      ease: 'power2.out',
       scrollTrigger: {
         trigger: el,
-        start: 'top 85%',
+        start: 'top 88%',
         toggleActions: 'play none none none',
       },
     });

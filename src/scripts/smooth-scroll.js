@@ -22,21 +22,20 @@ export function initSmoothScroll() {
   }
 
   lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    wheelMultiplier: 1,
+    duration: 0.4,                             // very fast settle
+    easing: (t) => t,                          // linear — no acceleration curve at all
+    wheelMultiplier: 0.7,
     touchMultiplier: 1,
   });
 
   // Sync Lenis with GSAP ScrollTrigger
   lenis.on('scroll', ScrollTrigger.update);
 
-  // Use GSAP ticker instead of standalone rAF
+  // Drive Lenis from GSAP ticker for frame-perfect sync
   gsap.ticker.add((time) => {
     lenis.raf(time * 1000);
   });
 
-  // Prevent GSAP from compensating for dropped frames
   gsap.ticker.lagSmoothing(0);
 
   return lenis;

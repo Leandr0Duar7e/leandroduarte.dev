@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import heroPortrait from '../assets/images/hero-portrait.jpg';
 ---
 
-<section id="hero" data-section-theme="light" class="relative min-h-screen">
+<section id="hero" data-section-theme="light" class="relative min-h-[75vh]">
   <!-- Giant decorative numbers (ghost layer) — deliberate design elements -->
   <div class="pointer-events-none select-none absolute inset-0 z-0" aria-hidden="true">
     <span class="giant-number absolute -bottom-[8%] -right-[2%] text-[clamp(18rem,45vw,55rem)] leading-[0.8] font-bold text-black/[0.06] opacity-0">5</span>
@@ -14,7 +14,7 @@ import heroPortrait from '../assets/images/hero-portrait.jpg';
   </div>
 
   <!-- Content -->
-  <div class="relative z-10 grid min-h-screen grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-12 px-8 md:px-16 lg:px-24">
+  <div class="relative z-10 grid min-h-[75vh] grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-12 px-8 md:px-16 lg:px-24">
     <!-- Text column -->
     <div class="py-24 md:py-0">
       <h1 class="hero-title invisible text-[clamp(3.5rem,12vw,10rem)] font-bold leading-[0.85] tracking-[-0.03em]">

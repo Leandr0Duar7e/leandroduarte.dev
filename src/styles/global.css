@@ -113,6 +113,35 @@ html.lenis body {
 }
 
 /* ============================================
+   Fixed stage — background never moves
+   ============================================ */
+.fixed-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--color-surface);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Prevent horizontal overflow from aggressive parallax xPercent */
+main > section:not(#timeline) {
+  overflow-x: clip;
+}
+
+/* GPU layer promotion for scroll-animated elements */
+.project-card,
+.faq-block,
+#education .divide-y > div,
+#contact .space-y-3 a {
+  will-change: transform;
+}
+
+/* ============================================
    Image treatment — desaturate + soften to blend
    with the warm off-white surface
    ============================================ */
