@@ -57,9 +57,22 @@ export function initPreloader() {
       numberEl.textContent = v;
       if (v >= 99 && !revealed) {
         revealed = true;
+        const p = progress.value;
+        const w = W(), h = H();
+        const groundY = h * 0.75;
+        const figX = 30 + p * (w - 60);
+        const rocketProgress = (p - 0.72) / 0.28;
+        let baseLiftY = 0;
+        if (rocketProgress > 0.15) {
+          const liftP = (rocketProgress - 0.15) / 0.85;
+          baseLiftY = liftP * liftP * liftP * 500;
+        }
+        const canvasRect = canvas.getBoundingClientRect();
+        const screenX = canvasRect.left + figX;
+        const screenY = canvasRect.top + groundY - baseLiftY;
         tl.kill();
         cancelAnimationFrame(rafId);
-        revealContent(preloader);
+        revealContent(preloader, { screenX, screenY });
       }
     },
   }, mainStart);
@@ -685,6 +698,10 @@ function drawRocket(ctx, x, gy, t, p) {
 
   const rocketX = x + shakeX;
   const rocketY = gy - liftY;
+  drawRocketAt(ctx, rocketX, rocketY, 1);
+}
+
+function drawRocketAt(ctx, rocketX, rocketY, flameIntensity) {
   const rw = 10, rh = 55;
   const noseY = rocketY - rh;
   const botY = rocketY + 5;
@@ -716,13 +733,12 @@ function drawRocket(ctx, x, gy, t, p) {
   line(ctx, rocketX, figCY - 2, rocketX - 4, figCY + 3);
   line(ctx, rocketX, figCY - 2, rocketX + 4, figCY + 3);
 
-  if (rocketProgress > 0.05) {
-    const fi = Math.min(1, (rocketProgress - 0.05) / 0.2);
+  if (flameIntensity > 0) {
     ctx.lineWidth = 1.5;
     for (let i = 0; i < 7; i++) {
-      ctx.strokeStyle = `rgba(255,255,255,${(0.1 + Math.random() * 0.12) * fi})`;
+      ctx.strokeStyle = `rgba(255,255,255,${(0.1 + Math.random() * 0.12) * flameIntensity})`;
       const fx = rocketX + (i - 3) * 3.5 + (Math.random() - 0.5) * 3;
-      line(ctx, fx, botY + 2, fx + (i - 3) * 2.5, botY + 8 + Math.random() * 28 * fi);
+      line(ctx, fx, botY + 2, fx + (i - 3) * 2.5, botY + 8 + Math.random() * 28 * flameIntensity);
     }
   }
 }
@@ -803,7 +819,27 @@ function pixelDissolve(ctx, cells, pixelSize, duration, ease, onComplete) {
   });
 }
 
-function revealContent(preloader) {
+function animateRocketExit(ctx, canvas, state, w, h) {
+  const { screenX, screenY } = state;
+  const startTime = performance.now();
+  const speed = 200;
+  const accel = 120;
+
+  function tick() {
+    const elapsed = (performance.now() - startTime) / 1000;
+    const rocketY = screenY - (speed * elapsed + 0.5 * accel * elapsed * elapsed);
+
+    if (rocketY < -100) { canvas.remove(); return; }
+
+    ctx.clearRect(0, 0, w, h);
+    const shakeX = (Math.random() - 0.5) * 2;
+    drawRocketAt(ctx, screenX + shakeX, rocketY, 1);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function revealContent(preloader, rocketState) {
   const w = window.innerWidth;
   const h = window.innerHeight;
   const pixelSize = Math.max(18, Math.ceil(w / 50));
@@ -818,6 +854,16 @@ function revealContent(preloader) {
   document.body.appendChild(canvas);
 
   preloader.style.display = 'none';
+
+  if (rocketState) {
+    const rocketCanvas = document.createElement('canvas');
+    const rocketCtx = rocketCanvas.getContext('2d');
+    rocketCanvas.width = w;
+    rocketCanvas.height = h;
+    rocketCanvas.style.cssText = 'position:fixed;inset:0;z-index:102;pointer-events:none;';
+    document.body.appendChild(rocketCanvas);
+    animateRocketExit(rocketCtx, rocketCanvas, rocketState, w, h);
+  }
 
   const cells = buildShuffledGrid(w, h, pixelSize);
 
