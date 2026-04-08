@@ -19,8 +19,6 @@ export function initTimeline() {
   const yearDisplay = document.querySelector('.timeline-year');
   const events = gsap.utils.toArray('.timeline-event');
   const earthMover = document.querySelector('.timeline-earth-mover');
-  const earthWrapper = document.querySelector('.timeline-earth-wrapper');
-
   if (!container || !track || !events.length) return;
 
   // Calculate horizontal scroll distance
@@ -52,23 +50,36 @@ export function initTimeline() {
     }, 0);
   }
 
-  // Arc path — outer wrapper moves X (linear left→right)
+  // Position globe on the actual SVG arc path
   if (earthMover) {
-    tl.to(earthMover, {
-      x: () => window.innerWidth - (earthWrapper?.offsetWidth || 200) - 80,
-      ease: 'none',
-    }, 0);
-  }
+    const stickyContainer = container.querySelector('.sticky');
 
-  // Arc path — inner wrapper moves Y (curved upward, hill shape)
-  if (earthWrapper) {
-    tl.to(earthWrapper, {
-      keyframes: {
-        "0%":   { y: 0, ease: 'sine.inOut' },
-        "50%":  { y: -160, ease: 'sine.inOut' },
-        "100%": { y: 0 },
-      },
+    tl.to({ progress: 0 }, {
+      progress: 1,
       ease: 'none',
+      onUpdate: function () {
+        const pathEl = document.getElementById('timeline-arc');
+        const svgEl = pathEl?.closest('svg');
+        if (!pathEl || !svgEl || !stickyContainer) return;
+
+        const t = this.progress();
+        const point = pathEl.getPointAtLength(t * pathEl.getTotalLength());
+
+        const svgRect = svgEl.getBoundingClientRect();
+        const vb = svgEl.viewBox.baseVal;
+        const containerRect = stickyContainer.getBoundingClientRect();
+
+        const screenX = svgRect.left + (point.x / vb.width) * svgRect.width;
+        const screenY = svgRect.top + (point.y / vb.height) * svgRect.height;
+
+        const localX = screenX - containerRect.left;
+        const localY = screenY - containerRect.top;
+
+        gsap.set(earthMover, {
+          x: localX - earthMover.offsetWidth / 2,
+          y: localY - earthMover.offsetHeight,
+        });
+      },
     }, 0);
   }
 

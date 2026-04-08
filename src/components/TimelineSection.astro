@@ -42,12 +42,12 @@ const events = [
       </span>
 
       <!-- Decorative arc path showing the globe's trajectory -->
-      <svg class="timeline-arc-path absolute left-0 w-full pointer-events-none" style="top: calc(55% - 160px); height: 160px;" viewBox="0 0 1000 160" preserveAspectRatio="none" fill="none">
-        <path d="M 0,160 Q 500,0 1000,160" stroke="black" stroke-opacity="0.06" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="6 6"/>
+      <svg class="timeline-arc-path absolute left-0 w-full pointer-events-none" style="top: calc(55% - 240px); height: 240px;" viewBox="0 0 1000 240" preserveAspectRatio="none" fill="none">
+        <path id="timeline-arc" d="M 0,240 Q 500,0 1000,240" stroke="black" stroke-opacity="0.06" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="6 6"/>
       </svg>
 
       <!-- Earth + walking figure — arc path from left to right -->
-      <div class="timeline-earth-mover absolute left-0 top-[55%] -translate-y-1/2">
+      <div class="timeline-earth-mover absolute left-0 top-0">
       <div class="timeline-earth-wrapper flex flex-col items-center">
         <!-- Walking figure (line-art stickman, matches surfer style) -->
         <svg class="timeline-walker w-8 h-12 mb-[-2px]" viewBox="0 0 32 48" fill="none" xmlns="http://www.w3.org/2000/svg"
