@@ -14,10 +14,8 @@ node_modules/
 .claude/settings.local.json
 CLAUDE.local.md
 
-# Planning/reference assets (not needed for build)
-docs/media/
-docs/screenshots/
-docs/february26CV.pdf
+# Planning/reference docs (not needed for build)
+docs/
 test-results/
 
 # Python
