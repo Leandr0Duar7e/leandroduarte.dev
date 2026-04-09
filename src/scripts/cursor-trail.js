@@ -7,7 +7,8 @@
 const MAX_AGE = 800;
 const MAX_WIDTH = 2.5;
 const MIN_WIDTH = 0.3;
-const MIN_DISTANCE_SQ = 22500; // 150px squared — long angular segments
+const SAMPLE_INTERVAL = 60; // ms between samples — segment length = speed × interval
+const MIN_MOVE_SQ = 9; // 3px² — jitter filter, skip if cursor barely moved
 const COLOR_R = 184;
 const COLOR_G = 92;
 const COLOR_B = 56;
@@ -22,6 +23,8 @@ class CursorTrail {
     this.w = 0;
     this.h = 0;
     this.resizeTimer = null;
+    this.mouseX = 0;
+    this.mouseY = 0;
 
     this.onMouseMove = this.onMouseMove.bind(this);
     this.render = this.render.bind(this);
@@ -63,19 +66,29 @@ class CursorTrail {
   }
 
   onMouseMove(e) {
-    const x = e.clientX;
-    const y = e.clientY;
+    this.mouseX = e.clientX;
+    this.mouseY = e.clientY;
+
+    const now = performance.now();
     const last = this.points[this.points.length - 1];
 
-    if (last) {
-      const dx = x - last.x;
-      const dy = y - last.y;
-      if (dx * dx + dy * dy < MIN_DISTANCE_SQ) return;
+    // First point — record immediately so trail appears instantly
+    if (!last) {
+      this.points.push({ x: this.mouseX, y: this.mouseY, time: now });
+      if (!this.raf) this.raf = requestAnimationFrame(this.render);
+      return;
     }
 
-    this.points.push({ x, y, time: performance.now() });
-
-    if (!this.raf) this.raf = requestAnimationFrame(this.render);
+    // Time-based sampling: record a point every SAMPLE_INTERVAL ms
+    // Slow movement → short segments near cursor, fast → long segments
+    if (now - last.time >= SAMPLE_INTERVAL) {
+      const dx = this.mouseX - last.x;
+      const dy = this.mouseY - last.y;
+      if (dx * dx + dy * dy >= MIN_MOVE_SQ) {
+        this.points.push({ x: this.mouseX, y: this.mouseY, time: now });
+        if (!this.raf) this.raf = requestAnimationFrame(this.render);
+      }
+    }
   }
 
   render() {
