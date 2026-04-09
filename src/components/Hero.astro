@@ -1,66 +1,40 @@
 ---
-// Hero — oversimplistic wide-open layout, strongest achievements only
-// Giant viewport-scale numbers as design elements
-// Ref: noomo (fill viewport with type), corentinbernadou (giant numbers), savoirfaire (bold numbers)
-import { Image } from 'astro:assets';
-import heroPortrait from '../assets/images/hero-portrait.jpg';
+// Hero — dramatic text-only opening with scroll-driven reading effect
+// No images, no stats — just a powerful elevator pitch filling the screen
+// text-reading.js handles the word-highlight animation automatically
 ---
 
-<section id="hero" data-section-theme="light" class="relative min-h-[75vh]">
-  <!-- Giant decorative numbers (ghost layer) — deliberate design elements -->
-  <div class="pointer-events-none select-none absolute inset-0 z-0" aria-hidden="true">
-    <span class="giant-number absolute -bottom-[8%] -right-[2%] text-[clamp(18rem,45vw,55rem)] leading-[0.8] font-bold text-black/[0.06] opacity-0">5</span>
-    <span class="giant-number absolute top-[5%] -left-[3%] text-[clamp(14rem,35vw,45rem)] leading-[0.8] font-bold text-black/[0.06] opacity-0">600</span>
-  </div>
-
-  <!-- Content -->
-  <div class="relative z-10 grid min-h-[75vh] grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-12 px-8 md:px-16 lg:px-24">
-    <!-- Text column -->
-    <div class="py-24 md:py-0">
-      <h1 class="hero-title invisible text-[clamp(3.5rem,12vw,10rem)] font-bold leading-[0.85] tracking-[-0.03em]">
-        Leandro<br />Duarte
-      </h1>
-      <p class="hero-subtitle mt-8 max-w-lg text-[clamp(1rem,1.8vw,1.25rem)] text-black/40 leading-relaxed opacity-0 translate-y-5">
-        Portuguese founder. Builder. From selling vegetables to shipping AI.
+<section id="hero" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
+  <div class="reading-container min-h-[200vh] md:min-h-[300vh]">
+    <div class="sticky top-0 flex h-screen items-center justify-end pr-8 md:pr-24">
+      <!-- Scroll cue — left side of text, vertically centered -->
+      <div class="hero-scroll-cue absolute left-4 md:left-12 lg:left-20 top-1/2 -translate-y-1/2 flex flex-col items-center gap-3">
+        <span class="text-xs uppercase tracking-[0.25em] text-accent/70 [writing-mode:vertical-lr]">scroll to read</span>
+        <svg class="w-6 h-6 text-accent/70" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7l6 6 6-6"/>
+        </svg>
+      </div>
+      <p class="reading-text max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.35] tracking-tight text-justify">
+        portuguese, five languages, probably too many hobbies, and a serious obsession with building things. i exited my first company at twenty, moved across europe, studied mathematics and data science, and landed in tech startups shipping ai products from seed to series a. now based in stockholm, getting ready to start my own thing. <strong>my name is Leandro Duarte.</strong>
       </p>
-
-      <!-- Stats row — big numbers as design elements -->
-      <div class="hero-stats mt-16 md:mt-20 flex flex-wrap gap-10 md:gap-14 lg:gap-20">
-        <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">5</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">ventures</span>
-        </div>
-        <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">1</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">exit at 20</span>
-        </div>
-        <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">600k</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">views</span>
-        </div>
-        <div class="hero-stat opacity-0 translate-y-8">
-          <span class="hero-stat__number block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight text-accent">3:34</span>
-          <span class="hero-stat__label mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">marathon</span>
-        </div>
-      </div>
     </div>
-
-    <!-- Portrait column — substantial visual presence -->
-    <div class="hero-portrait hidden md:block w-72 lg:w-96 opacity-0 md:-translate-x-20 lg:-translate-x-32">
-      <div class="aspect-[3/4] overflow-hidden">
-        <Image
-          src={heroPortrait}
-          alt="Leandro Duarte"
-          class="h-full w-full object-cover"
-          loading="eager"
-          widths={[400, 800]}
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Scroll indicator -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block">
-    <span class="scroll-hint text-[10px] uppercase tracking-[0.3em] text-black/15">scroll</span>
   </div>
 </section>
+
+<div class="signature-fixed fixed bottom-6 right-8 z-40 pointer-events-none select-none">
+  <span class="font-signature text-sm md:text-base text-black/20 tracking-wide">Leandro Duarte</span>
+</div>
+
+<script>
+  // Fade out scroll cue once user starts scrolling
+  const cue = document.querySelector('.hero-scroll-cue');
+  if (cue) {
+    let hidden = false;
+    window.addEventListener('scroll', () => {
+      if (!hidden && window.scrollY > 80) {
+        cue.classList.add('is-hidden');
+        hidden = true;
+      }
+    }, { passive: true });
+  }
+</script>

@@ -1,7 +1,6 @@
 /**
  * Text reading/highlight effect — words light up sequentially on scroll
- * Used in PersonalSection for the origin story
- * Ref: design-code-patterns.md §3
+ * Unread words are dim, read words become fully opaque
  */
 
 import gsap from 'gsap';

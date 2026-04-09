@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/caveat";
 
 /* ============================================
    Theme — Tailwind v4 CSS-based configuration
@@ -26,6 +27,7 @@
   /* Typography */
   --font-display: 'Space Grotesk Variable', sans-serif;
   --font-body: 'Inter Variable', sans-serif;
+  --font-signature: 'Caveat Variable', cursive;
 
   /* Easing — consistent across all animations */
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
@@ -77,6 +79,25 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: clip;
+}
+
+/* ============================================
+   Hero scroll cue — gentle bounce, fades away
+   ============================================ */
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+.hero-scroll-cue {
+  animation: gentle-bounce 2s ease-in-out infinite;
+  transition: opacity 0.6s ease;
+}
+
+/* Hide once the user has scrolled past the first ~5% of the reading container */
+.hero-scroll-cue.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ============================================
@@ -136,7 +157,6 @@ main > section:not(#timeline) {
 /* GPU layer promotion for scroll-animated elements */
 .project-card,
 .faq-block,
-#education .divide-y > div,
 #contact .space-y-3 a {
   will-change: transform;
 }
@@ -147,16 +167,20 @@ main > section:not(#timeline) {
    ============================================ */
 section img,
 section video {
-  filter: grayscale(0.4) contrast(0.9) brightness(1.05);
+  filter: grayscale(0.15) contrast(0.95) brightness(1.02);
+}
+
+/* Floating photos keep full natural color */
+.current-photos img,
+.personal-photos img {
+  filter: none;
 }
 
 /* ============================================
    Noscript fallback — show hidden elements
    ============================================ */
-noscript + .hero-subtitle,
-noscript ~ .hero-stat {
+noscript ~ .reading-text {
   opacity: 1;
-  transform: none;
 }
 
 /* ============================================
@@ -177,9 +201,6 @@ noscript ~ .hero-stat {
   }
 
   /* Show all GSAP-hidden elements immediately */
-  .hero-subtitle,
-  .hero-stat,
-  .giant-number,
   .project-card,
   .faq-block,
   [data-reveal],

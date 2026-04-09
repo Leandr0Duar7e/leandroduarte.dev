@@ -1,79 +1,96 @@
 ---
-// Current Chapter — Mimo (Series A), Master's thesis, preparing to found
-// Ref: content-plan.md §4
+// Current Chapter — what Leandro is doing right now
+// Reading text on the left, photos slide in from the right mid-scroll
 import { Image } from 'astro:assets';
 import stockholmCurrent from '../assets/images/stockholm-current.jpg';
+import marathonRun from '../assets/images/marathon-run.jpg';
 ---
 
-<section id="current" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24 py-24 md:py-32">
-  <h2 class="text-sm uppercase tracking-widest text-black/40">Now</h2>
-
-  <!-- Arc progression -->
-  <div class="mt-12 flex flex-wrap items-center gap-3 text-sm text-black/30">
-    <span>Bootstrap & sell</span>
-    <span aria-hidden="true">&rarr;</span>
-    <span>Early stage & scale</span>
-    <span aria-hidden="true">&rarr;</span>
-    <span class="text-black/80">Series A & learn</span>
-    <span aria-hidden="true">&rarr;</span>
-    <span class="text-black/20">Found my own thing</span>
-  </div>
-
-  <div class="mt-16 grid gap-12 md:gap-16 md:grid-cols-2 max-w-5xl">
-    <!-- Text column -->
-    <div class="space-y-10" data-reveal data-reveal-direction="left">
-      <div>
-        <h3 class="text-xl md:text-2xl font-bold">Mimo</h3>
-        <p class="mt-1 text-xs uppercase tracking-widest text-black/30">AI Engineer &middot; Series A &middot; Stockholm</p>
-        <p class="mt-4 text-black/60 leading-relaxed">
-          AI Engineer at a Series A fintech that raised &euro;18M+.
-          Building AI workflows for accounting automation in Go, Node.js, and Python.
-          30-person team across Stockholm and London.
+<section id="current" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
+  <div class="current-reading-container reading-container min-h-[200vh] md:min-h-[300vh]">
+    <div class="sticky top-0 h-screen flex items-center overflow-hidden">
+      <!-- Text — left side -->
+      <div class="pl-4 md:pl-16 lg:pl-24 w-full md:w-1/2 shrink-0">
+        <p class="reading-text max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.35] tracking-tight text-justify">
+          right now i'm finishing my ai thesis between kth and upm, while working full time as an ai engineer at mimo, a series a startup in stockholm that raised over €18m. building ai automation in go, node.js, and python with a 30 person team across stockholm and london. you can also find me failing to learn swedish, running marathons, or playing football in the absolute lowest swedish divisions.
         </p>
       </div>
 
-      <div>
-        <h3 class="text-xl md:text-2xl font-bold">MSc Data Science</h3>
-        <p class="mt-1 text-xs uppercase tracking-widest text-black/30">KTH Stockholm + UPM Madrid &middot; EIT Digital</p>
-        <p class="mt-4 text-black/60 leading-relaxed">
-          Double degree. GPA 4.6/5 at KTH, 8.8/10 at UPM.
-          Innovation &amp; Entrepreneurship minor.
-          GenAI for Startups summer school at University of Glasgow.
-        </p>
-      </div>
-
-      <!-- Ithaca mention -->
-      <div>
-        <h3 class="text-xl md:text-2xl font-bold">Ithaca</h3>
-        <p class="mt-1 text-xs uppercase tracking-widest text-black/30">Legal Tech AI &middot; Founded 2025 &middot; EIT Digital Venture</p>
-        <div class="mt-4 aspect-video max-w-sm overflow-hidden  bg-black/5">
-          <video
-            src="/videos/ithaca-commercial.mp4"
-            poster="/videos/ithaca-poster.jpg"
-            muted
-            playsinline
-            loop
-            preload="none"
+      <!-- Photos — float through from bottom-left to top-right -->
+      <div class="current-photos hidden md:flex items-end gap-6 absolute right-0 lg:right-8 top-1/2 -translate-y-1/2 opacity-0">
+        <div class="w-72 lg:w-80 aspect-[3/4] overflow-hidden bg-black/5">
+          <Image
+            src={stockholmCurrent}
+            alt="Leandro in Stockholm"
             class="h-full w-full object-cover"
-            data-autoplay-on-scroll
-          ></video>
+            loading="lazy"
+            widths={[300, 600]}
+          />
+        </div>
+        <div class="w-64 lg:w-72 aspect-[4/5] overflow-hidden bg-black/5 mb-10">
+          <Image
+            src={marathonRun}
+            alt="Leandro running a marathon"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            widths={[300, 600]}
+          />
         </div>
       </div>
-
-      <p class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.1] tracking-tight">
-        Next: founder.
-      </p>
     </div>
+  </div>
 
-    <!-- Image column -->
-    <div class="aspect-[4/5] overflow-hidden  bg-black/5" data-reveal data-reveal-direction="right">
+  <!-- Mobile fallback — photos below text -->
+  <div class="md:hidden py-16 grid grid-cols-2 gap-4">
+    <div class="aspect-[3/4] overflow-hidden bg-black/5" data-reveal>
       <Image
         src={stockholmCurrent}
         alt="Leandro in Stockholm"
         class="h-full w-full object-cover"
         loading="lazy"
-        widths={[400, 800]}
+        widths={[300, 600]}
+      />
+    </div>
+    <div class="aspect-[4/5] overflow-hidden bg-black/5" data-reveal>
+      <Image
+        src={marathonRun}
+        alt="Leandro running a marathon"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        widths={[300, 600]}
       />
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const container = document.querySelector('.current-reading-container');
+  const photos = document.querySelector('.current-photos');
+  if (container && photos) {
+    // Photos travel: bottom-left (big) → visible mid-scroll → top-right (small) and out
+    gsap.fromTo(photos, {
+      opacity: 0,
+      y: '80vh',
+      x: -200,
+      scale: 1.4,
+      rotate: -5,
+    }, {
+      opacity: 1,
+      y: '-100vh',
+      x: 200,
+      scale: 0.7,
+      rotate: 6,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: container,
+        start: '20% bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  }
+</script>

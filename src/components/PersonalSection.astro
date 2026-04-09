@@ -1,123 +1,95 @@
 ---
-// Personal / Who I Am — text reading effect + FAQ blocks
-// Uses text-reading.js for scroll-driven word highlighting
-// Ref: content-plan.md §5, design-code-patterns.md §3
+// Personal — life journey + education as one reading-text block
+// Photos float up from bottom-left to top-right mid-scroll (same as CurrentChapter)
 import { Image } from 'astro:assets';
+import kthImg from '../assets/images/kth.jpg';
 import familyImg from '../assets/images/family.jpg';
-import marathonImg from '../assets/images/marathon-finish.jpg';
-import footballImg from '../assets/images/football-kth-rome.jpg';
-import hgsImg from '../assets/images/hgs-websummit.jpg';
 ---
 
 <section id="personal" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
-  <!-- Reading effect container -->
-  <div class="reading-container min-h-[200vh] md:min-h-[300vh]">
-    <div class="sticky top-0 flex h-screen items-center">
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_280px] gap-8 md:gap-16 items-center w-full">
-        <p class="reading-text max-w-[55ch] text-[clamp(1.5rem,4vw,3rem)] leading-[1.35] tracking-tight">
-          I grew up selling fruits and vegetables at village markets since I was eight.
-          No one dragged me to tech. I wanted to lead and be the best at something.
-          So I built five ventures, sold one at twenty, went to Silicon Valley at twenty-four,
-          and I'm not done.
+  <div class="personal-reading-container reading-container min-h-[200vh] md:min-h-[300vh]">
+    <div class="sticky top-0 h-screen flex items-center overflow-hidden">
+      <!-- Text — left side -->
+      <div class="pl-4 md:pl-16 lg:pl-24 w-full md:w-1/2 shrink-0">
+        <p class="reading-text text-justify max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.35] tracking-tight">
+          i grew up selling fruits and vegetables at village markets since i was eight. every week until i was nineteen. no one in my family was in tech, but i wanted to lead and be the best at something. so i enrolled in the hardest mathematics programme in portugal, did 42 coding school on the side, built a tutoring center, launched a podcast, all at the same time with no safety net. that path took me from a small portuguese village to lisbon, san francisco, stockholm, madrid, and back. a double degree between kth and upm, and a stubborn belief that you can always do more than everyone says you can.
         </p>
-        <div class="hidden md:block opacity-0" data-reveal data-reveal-direction="up-right">
-          <div class="aspect-[3/4] overflow-hidden">
-            <Image
-              src={familyImg}
-              alt="Leandro's family roots"
-              class="h-full w-full object-cover"
-              loading="lazy"
-              widths={[320, 640]}
-            />
-          </div>
+      </div>
+
+      <!-- Photos — float through from bottom-left to top-right -->
+      <div class="personal-photos hidden md:flex items-end gap-6 absolute right-0 lg:right-8 top-1/2 -translate-y-1/2 opacity-0">
+        <div class="w-80 lg:w-96 aspect-[3/4] overflow-hidden bg-black/5">
+          <Image
+            src={kthImg}
+            alt="Leandro at KTH Stockholm"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            widths={[400, 800]}
+          />
+        </div>
+        <div class="w-72 lg:w-80 aspect-[4/5] overflow-hidden bg-black/5 mb-10">
+          <Image
+            src={familyImg}
+            alt="Leandro with his family"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            widths={[400, 800]}
+          />
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FAQ blocks -->
-  <div class="py-32 md:py-40">
-    <h2 class="text-[10px] uppercase tracking-[0.3em] text-black/25">Questions I Get Asked</h2>
-
-    <div class="mt-20 space-y-16 max-w-5xl">
-
-      <div class="faq-block border-t border-black/[0.08] pt-8">
-        <h3 class="text-xl md:text-2xl font-bold text-black/90">What have you actually built?</h3>
-        <div class="mt-6 grid gap-8 md:grid-cols-[1fr_200px] items-start">
-          <div class="text-sm md:text-base text-black/40 leading-relaxed space-y-2">
-            <p>Online tutoring platform — built, scaled, sold at 20.</p>
-            <p>Educational podcast — 600k+ views, led 5-person team for 2.5 years.</p>
-            <p>Web3 gaming startup — Web Summit 2022, Draper University, full MVP.</p>
-            <p>Legal tech AI platform — EIT Digital Venture Programme.</p>
-            <p>AI voice product at Sonant — full-stack from zero, company raised $5M.</p>
-          </div>
-          <div class="shrink-0">
-            <div class="aspect-[4/3] overflow-hidden">
-              <Image
-                src={hgsImg}
-                alt="Hash Game Store at Web Summit 2022"
-                class="h-full w-full object-cover"
-                loading="lazy"
-                widths={[200, 400]}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-block border-t border-black/[0.08] pt-8">
-        <h3 class="text-xl md:text-2xl font-bold text-black/90">What makes you different as a founder?</h3>
-        <div class="mt-6 grid gap-8 md:grid-cols-[1fr_200px] items-start">
-          <div class="text-sm md:text-base text-black/40 leading-relaxed space-y-2">
-            <p>Not a typical tech background. Came from selling vegetables, earned every step.</p>
-            <p>The progression: bootstrap and sell, then early stage and scale, then Series A and learn. Ready to found.</p>
-            <p>Strong friendships are the asset. I already have a shortlist of people to build with — co-founders, growth, sales, design.</p>
-          </div>
-          <div class="shrink-0">
-            <div class="aspect-[4/3] overflow-hidden">
-              <Image
-                src={marathonImg}
-                alt="Marathon finish — Seville 2024, 3h34m"
-                class="h-full w-full object-cover"
-                loading="lazy"
-                widths={[200, 400]}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-block border-t border-black/[0.08] pt-8">
-        <h3 class="text-xl md:text-2xl font-bold text-black/90">What was your hardest period?</h3>
-        <div class="mt-6 text-sm md:text-base text-black/40 leading-relaxed">
-          <p>Three years ago. Finishing a mathematics bachelor at IST, selling the tutoring center, 42 School, running the podcast, starting Hash Game Store, helping the family business. Five or six things at once with no safety net. It kind of went well.</p>
-        </div>
-      </div>
-
-      <div class="faq-block border-t border-black/[0.08] pt-8">
-        <h3 class="text-xl md:text-2xl font-bold text-black/90">Competitions and awards?</h3>
-        <div class="mt-6 grid gap-8 md:grid-cols-[1fr_200px] items-start">
-          <div class="text-sm md:text-base text-black/40 leading-relaxed space-y-2">
-            <p>JUNITEC: Junior Enterprise of the Year — European Excellence Awards 2024 and 2025.</p>
-            <p>Web Summit 2022 Alpha Startup.</p>
-            <p>Draper University Silicon Valley programme.</p>
-            <p>Portuguese Youth Parliament Finalist (2015, 2018).</p>
-            <p>Football District Champion (2015, 2018). KTH captain, Rome 2024.</p>
-          </div>
-          <div class="shrink-0">
-            <div class="aspect-[4/3] overflow-hidden">
-              <Image
-                src={footballImg}
-                alt="KTH football team captain, Rome 2024"
-                class="h-full w-full object-cover"
-                loading="lazy"
-                widths={[200, 400]}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
+  <!-- Mobile fallback — photos below text -->
+  <div class="md:hidden py-16 grid grid-cols-2 gap-4">
+    <div class="aspect-[3/4] overflow-hidden bg-black/5" data-reveal>
+      <Image
+        src={kthImg}
+        alt="Leandro at KTH Stockholm"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        widths={[300, 600]}
+      />
+    </div>
+    <div class="aspect-[4/5] overflow-hidden bg-black/5" data-reveal>
+      <Image
+        src={familyImg}
+        alt="Leandro with his family"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        widths={[300, 600]}
+      />
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const container = document.querySelector('.personal-reading-container');
+  const photos = document.querySelector('.personal-photos');
+  if (container && photos) {
+    gsap.fromTo(photos, {
+      opacity: 0,
+      y: '80vh',
+      x: -200,
+      scale: 1.4,
+      rotate: -5,
+    }, {
+      opacity: 1,
+      y: '-100vh',
+      x: 200,
+      scale: 0.7,
+      rotate: 6,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: container,
+        start: '20% bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  }
+</script>

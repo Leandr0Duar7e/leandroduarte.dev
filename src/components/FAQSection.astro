@@ -1,0 +1,90 @@
+---
+// FAQ — YC-style questions with accordion answers
+// Self-aware intro + impressive, concise responses
+// Sits between Personal Journey / Timeline and Contact
+---
+
+<section id="faq" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24 py-24 md:py-32">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Intro -->
+    <p class="faq-block text-sm md:text-base text-black/30 leading-relaxed mb-16 md:mb-24" data-reveal>
+      alright, these are the questions i always get asked. might as well answer them here.
+    </p>
+
+    <!-- Q1 -->
+    <div class="faq-block border-t border-black/[0.08] pt-8">
+      <button class="faq-toggle w-full flex items-center justify-between text-left cursor-pointer" aria-expanded="false">
+        <h3 class="text-xl md:text-2xl font-bold text-black/90 pr-8">"list any competitions/awards you have won, papers you've published, or impressive test scores."</h3>
+        <span class="faq-icon text-black/30 text-2xl shrink-0 transition-transform duration-300">+</span>
+      </button>
+      <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+        <div class="pt-6 pb-4 text-sm md:text-base text-black/40 leading-relaxed space-y-2">
+          <p>led JUNITEC to best junior enterprise in europe two years running (2023, 2024). selected for Web Summit Alpha with Hash Game Store. completed Draper University's silicon valley programme. GPA 18/20 at FCUL (top of class), 4.6/5 at KTH, 8.8/10 at UPM, across three countries simultaneously. microsoft azure AI engineer certified, plus 160h of deeplearning.ai coursework under Andrew Ng.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="faq-block border-t border-black/[0.08] pt-8">
+      <button class="faq-toggle w-full flex items-center justify-between text-left cursor-pointer" aria-expanded="false">
+        <h3 class="text-xl md:text-2xl font-bold text-black/90 pr-8">"tell us about things you've built before."</h3>
+        <span class="faq-icon text-black/30 text-2xl shrink-0 transition-transform duration-300">+</span>
+      </button>
+      <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+        <div class="pt-6 pb-4 text-sm md:text-base text-black/40 leading-relaxed space-y-2">
+          <p><strong class="text-black/60">centro de explicações online</strong>: built and scaled an online tutoring platform, sold at 20. now: <a href="https://portaldasabedoria.pt" target="_blank" rel="noopener noreferrer" class="underline hover:text-black/70 transition-colors">portaldasabedoria.pt</a></p>
+          <p><strong class="text-black/60">tenho média pa'isto</strong>: educational podcast, 600k+ views. <a href="https://youtube.com/c/TenhoMediaPaIsto" target="_blank" rel="noopener noreferrer" class="underline hover:text-black/70 transition-colors">youtube.com/c/TenhoMediaPaIsto</a></p>
+          <p><strong class="text-black/60">sonant ai</strong>: full-stack AI voice platform, second engineer, $5M raised. <a href="https://sonant.ai" target="_blank" rel="noopener noreferrer" class="underline hover:text-black/70 transition-colors">sonant.ai</a></p>
+          <p><strong class="text-black/60">ithaca</strong>: legal-tech AI platform, EIT Digital venture incubation. <a href="https://ithacalegal.eu/en" target="_blank" rel="noopener noreferrer" class="underline hover:text-black/70 transition-colors">ithacalegal.eu/en</a></p>
+          <p><strong class="text-black/60">this website</strong>: built from scratch, Astro + GSAP + too many late nights.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="faq-block border-t border-black/[0.08] pt-8">
+      <button class="faq-toggle w-full flex items-center justify-between text-left cursor-pointer" aria-expanded="false">
+        <h3 class="text-xl md:text-2xl font-bold text-black/90 pr-8">"tell us about a time you most successfully hacked some (non-computer) system to your advantage."</h3>
+        <span class="faq-icon text-black/30 text-2xl shrink-0 transition-transform duration-300">+</span>
+      </button>
+      <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+        <div class="pt-6 pb-4 text-sm md:text-base text-black/40 leading-relaxed space-y-2">
+          <p>march 2020, covid hits. every tutoring center in portugal suddenly needs to go online, and all of them have terrible websites. i was 19, already knew how to build, so i created one really polished platform overnight while everyone else was still figuring out zoom. captured the market before the incumbents even reacted. then used a podcast as the marketing engine, which accidentally became portugal's biggest youth career guidance channel. the whole thing was a chain reaction from one well-timed move.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="faq-block border-t border-black/[0.08] pt-8 pb-8">
+      <button class="faq-toggle w-full flex items-center justify-between text-left cursor-pointer" aria-expanded="false">
+        <h3 class="text-xl md:text-2xl font-bold text-black/90 pr-8">"tell us in one or two sentences about the most impressive thing you have built or achieved."</h3>
+        <span class="faq-icon text-black/30 text-2xl shrink-0 transition-transform duration-300">+</span>
+      </button>
+      <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+        <div class="pt-6 pb-4 text-sm md:text-base text-black/40 leading-relaxed space-y-2">
+          <p>sold my first company at 20, then went from zero to being the second engineer at a silicon valley AI startup that raised $5M, while completing a double-degree master's across three countries. every step was simultaneous, nothing was sequential.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      if (isOpen) {
+        answer.style.maxHeight = '0';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(45deg)';
+      }
+    });
+  });
+</script>

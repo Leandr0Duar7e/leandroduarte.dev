@@ -1,27 +1,82 @@
 ---
-// Featured Projects — 3 spotlight cards
-// Tenho Média Pa'Isto, Sonant AI, Centro de Explicações Online
-// Ref: content-plan.md §3
+// Projects Section — Past projects showcase
+// Order: Sonant AI → Tenho Média Pa'Isto → CEO → Compact Trio (HGS, Ithaca, CarbonBridge)
 import ProjectCard from './ProjectCard.astro';
 import { Image } from 'astro:assets';
 import sonantSf from '../assets/images/sonant-sf.jpg';
 import tmpiStudio from '../assets/images/tmpi-studio.jpg';
+import hgsWebsummit from '../assets/images/hgs-websummit.jpg';
+import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
 ---
 
 <section id="projects" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24 pt-8 md:pt-12 pb-32 md:pb-40">
-  <h2 class="text-[10px] uppercase tracking-[0.3em] text-black/25">Featured Projects</h2>
+  <h2 class="text-[clamp(2rem,5vw,4rem)] font-bold tracking-tight text-black/90">what i've <span class="text-accent">done</span></h2>
 
   <div class="mt-12 md:mt-16 space-y-28 md:space-y-36">
 
-    <!-- 1. Tenho Média Pa'Isto -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 1. SONANT AI — Lead project                               -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <ProjectCard
+      title="Sonant AI"
+      hook="2nd engineer at an AI startup. raised ~$5m. moved to san francisco."
+      link="https://www.sonant.ai/"
+    >
+      <div class="mt-10 space-y-6">
+        <!-- SF Photo -->
+        <div class="aspect-[21/9] max-w-3xl overflow-hidden bg-black/5">
+          <Image
+            src={sonantSf}
+            alt="Sonant AI — San Francisco"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            widths={[400, 800]}
+          />
+        </div>
+        <!-- Short paragraph -->
+        <p class="text-sm text-black/45 max-w-3xl leading-relaxed">
+          5th person in. full codebase ownership. lived at stanford campus, worked from pear vc office in san francisco.
+        </p>
+      </div>
+    </ProjectCard>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 2. TENHO MEDIA PA'ISTO — Social impact                    -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
     <ProjectCard
       title="Tenho Média Pa'Isto"
-      hook="Built Portugal's leading education podcast — 600k+ views helping a generation choose their future."
+      hook="Created Portugal's leading youth career guidance platform. 600k+ views. A whole generation knows this podcast."
       link="https://www.youtube.com/c/TenhoMediaPaIsto"
     >
-      <div class="mt-10 grid gap-8 md:grid-cols-[1fr_1fr]">
-        <div class="space-y-1">
-          <div class="aspect-video overflow-hidden bg-black/5">
+      <div class="mt-10 space-y-8">
+        <!-- Description text first -->
+        <p class="text-sm text-black/45 max-w-2xl leading-relaxed">
+          an educational podcast helping portuguese students choose their future. i created the concept, led a 5 person team, and produced all content for 2.5 years. a generation in portugal watched this to figure out their next step.
+        </p>
+
+        <!-- Stats row -->
+        <div class="flex flex-wrap gap-10 md:gap-14">
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">600k+</span>
+            <span class="text-xs text-black/30 uppercase tracking-widest">views</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">70k+</span>
+            <span class="text-xs text-black/30 uppercase tracking-widest">tiktok followers</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">12.3k</span>
+            <span class="text-xs text-black/30 uppercase tracking-widest">subscribers</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">67</span>
+            <span class="text-xs text-black/30 uppercase tracking-widest">episodes</span>
+          </div>
+        </div>
+
+        <!-- Media — video and image side by side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-4xl">
+          <div class="aspect-video overflow-hidden bg-black/5 relative">
             <video
               src="/videos/tmpi-clip.mp4"
               poster="/videos/tmpi-poster.jpg"
@@ -32,8 +87,11 @@ import tmpiStudio from '../assets/images/tmpi-studio.jpg';
               class="h-full w-full object-cover"
               data-autoplay-on-scroll
             ></video>
+            <button class="audio-toggle absolute bottom-3 right-3 z-10 flex items-center justify-center w-8 h-8 bg-black/60 text-white text-xs hover:bg-black/80 transition-colors" aria-label="Toggle sound">
+              <span class="audio-toggle__icon">🔇</span>
+            </button>
           </div>
-          <div class="overflow-hidden bg-black/5">
+          <div class="aspect-video overflow-hidden bg-black/5">
             <Image
               src={tmpiStudio}
               alt="Tenho Média Pa'Isto studio"
@@ -43,67 +101,15 @@ import tmpiStudio from '../assets/images/tmpi-studio.jpg';
             />
           </div>
         </div>
-        <div class="flex flex-col justify-center space-y-6">
-          <div class="flex items-baseline gap-4">
-            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">600k+</span>
-            <span class="text-xs text-black/30 uppercase tracking-widest">views</span>
-          </div>
-          <div class="flex items-baseline gap-4">
-            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">12.3k</span>
-            <span class="text-xs text-black/30 uppercase tracking-widest">subscribers</span>
-          </div>
-          <div class="flex items-baseline gap-4">
-            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">67</span>
-            <span class="text-xs text-black/30 uppercase tracking-widest">episodes</span>
-          </div>
-          <div class="flex items-baseline gap-4">
-            <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">4.98</span>
-            <span class="text-xs text-black/30 uppercase tracking-widest">Spotify</span>
-          </div>
-          <p class="text-sm text-black/35 leading-relaxed pt-4">
-            Created and led a 5-person team for 2.5 years.
-          </p>
-        </div>
       </div>
     </ProjectCard>
 
-    <!-- 2. Sonant AI -->
-    <ProjectCard
-      title="Sonant AI"
-      hook="2nd engineer at an AI startup. Raised ~$5M. Moved to San Francisco. Built the product from zero."
-      link="https://www.sonant.ai/"
-    >
-      <div class="mt-10 space-y-8">
-        <div class="aspect-[21/9] max-w-2xl overflow-hidden bg-black/5">
-          <Image
-            src={sonantSf}
-            alt="Sonant AI team in San Francisco"
-            class="h-full w-full object-cover"
-            loading="lazy"
-            widths={[600, 1200]}
-          />
-        </div>
-        <div class="grid gap-8 md:grid-cols-3 text-sm">
-          <div>
-            <span class="text-black/20 uppercase tracking-[0.2em] text-[10px]">Role</span>
-            <p class="mt-3 text-black/50 leading-relaxed">5th person in. Full codebase ownership: Python, FastAPI, LLM logic, TTS/STT, agent workflows.</p>
-          </div>
-          <div>
-            <span class="text-black/20 uppercase tracking-[0.2em] text-[10px]">Silicon Valley</span>
-            <p class="mt-3 text-black/50 leading-relaxed">Lived at Stanford campus. Worked from Pear VC office. Company raised ~$5M.</p>
-          </div>
-          <div>
-            <span class="text-black/20 uppercase tracking-[0.2em] text-[10px]">Impact</span>
-            <p class="mt-3 text-black/50 leading-relaxed">43% staff productivity gain. 8X ROI in 30 days. Featured in Forbes.</p>
-          </div>
-        </div>
-      </div>
-    </ProjectCard>
-
-    <!-- 3. Centro de Explicações Online -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 3. CENTRO DE EXPLICACOES ONLINE (CEO) — Young exit         -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
     <ProjectCard
       title="Centro de Explicações Online"
-      hook="Spotted a gap during COVID. Built an online tutoring platform. Sold it within a year."
+      hook="covid hit, every tutoring center in portugal had a terrible website. built an online platform, scaled it, and sold it before turning 21. now operates as Portal da Sabedoria."
       link="https://portaldasabedoria.pt/"
     >
       <div class="mt-10">
@@ -125,13 +131,126 @@ import tmpiStudio from '../assets/images/tmpi-studio.jpg';
             <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">years old</span>
           </div>
         </div>
-        <p class="mt-8 text-sm text-black/35 max-w-xl leading-relaxed">
-          COVID lockdown hit. Every tutoring center in Portugal had a terrible website
-          and suddenly needed to be online. The podcast started as marketing for this business —
-          a hack that became its own thing. Now operates as Portal da Sabedoria.
-        </p>
       </div>
     </ProjectCard>
 
   </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- COMPACT TRIO — HGS, Ithaca, CarbonBridge                     -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="mt-28 md:mt-36">
+    <div class="border-t border-black/[0.08] pt-10 mb-12">
+      <h3 class="text-lg md:text-xl font-bold tracking-tight">More Projects</h3>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+
+      <!-- a) Hash Game Store -->
+      <article class="group">
+        <div class="aspect-[4/3] overflow-hidden bg-black/5 mb-5">
+          <Image
+            src={hgsWebsummit}
+            alt="Hash Game Store at Web Summit 2022"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            loading="lazy"
+            widths={[400, 800]}
+          />
+        </div>
+        <h4 class="text-lg font-bold tracking-tight">Hash Game Store</h4>
+        <p class="mt-2 text-sm text-black/40 leading-relaxed">
+          Web3 gaming startup. Decentralized videogame retail platform with NFT-based game resale.
+        </p>
+        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          <span class="text-[10px] uppercase tracking-[0.15em] text-accent">Web Summit 2022 Alpha Startup</span>
+          <span class="text-[10px] uppercase tracking-[0.15em] text-accent">Draper University</span>
+        </div>
+        <a
+          href="https://hash-store.gitbook.io/hash-game-store-whitepaper/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-black transition-colors duration-300"
+        >
+          View project <span aria-hidden="true">&rarr;</span>
+        </a>
+      </article>
+
+      <!-- b) Ithaca -->
+      <article class="group">
+        <div class="aspect-[4/3] overflow-hidden bg-black/5 mb-5 relative">
+          <video
+            src="/videos/ithaca-commercial.mp4"
+            poster="/videos/ithaca-poster.jpg"
+            muted
+            playsinline
+            loop
+            preload="none"
+            class="h-full w-full object-cover"
+            data-autoplay-on-scroll
+          ></video>
+          <button class="audio-toggle absolute bottom-3 right-3 z-10 flex items-center justify-center w-8 h-8 bg-black/60 text-white text-xs hover:bg-black/80 transition-colors" aria-label="Toggle sound">
+            <span class="audio-toggle__icon">🔇</span>
+          </button>
+        </div>
+        <h4 class="text-lg font-bold tracking-tight">Ithaca</h4>
+        <p class="mt-2 text-sm text-black/40 leading-relaxed">
+          Legal Tech AI startup. LLMs + agentic workflows for document editing, search, and legal automation.
+        </p>
+        <div class="mt-3">
+          <span class="text-[10px] uppercase tracking-[0.15em] text-accent">EIT Digital Venture Incubation</span>
+        </div>
+        <a
+          href="https://ithacalegal.eu/en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-black transition-colors duration-300"
+        >
+          View project <span aria-hidden="true">&rarr;</span>
+        </a>
+      </article>
+
+      <!-- c) CarbonBridge -->
+      <article class="group">
+        <div class="aspect-[4/3] overflow-hidden bg-black/5 mb-5">
+          <Image
+            src={carbonbridgeImg}
+            alt="CarbonBridge — AI carbon credit marketplace"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            loading="lazy"
+            widths={[400, 800]}
+          />
+        </div>
+        <h4 class="text-lg font-bold tracking-tight">CarbonBridge</h4>
+        <p class="mt-2 text-sm text-black/40 leading-relaxed">
+          AI-powered carbon credit marketplace for SMEs. Built at HackEurope hackathon.
+        </p>
+        <div class="mt-3">
+          <span class="text-[10px] uppercase tracking-[0.15em] text-accent">HackEurope</span>
+        </div>
+        <a
+          href="https://github.com/jellevlieshout/carbonbridge"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-black transition-colors duration-300"
+        >
+          View on GitHub <span aria-hidden="true">&rarr;</span>
+        </a>
+      </article>
+
+    </div>
+  </div>
 </section>
+
+<!-- Audio toggle script for TMPI and Ithaca videos -->
+<script>
+document.querySelectorAll('.audio-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const video = btn.closest('.relative')?.querySelector('video');
+    if (video) {
+      video.muted = !video.muted;
+      const icon = btn.querySelector('.audio-toggle__icon');
+      if (icon) icon.textContent = video.muted ? '\u{1F507}' : '\u{1F50A}';
+    }
+  });
+});
+</script>

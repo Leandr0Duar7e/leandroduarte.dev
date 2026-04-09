@@ -2,30 +2,32 @@
 import Layout from '../layouts/Layout.astro';
 import Preloader from '../components/Preloader.astro';
 import Hero from '../components/Hero.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
+import PhotoNumbers from '../components/PhotoNumbers.astro';
 import CurrentChapter from '../components/CurrentChapter.astro';
-import PersonalSection from '../components/PersonalSection.astro';
-import EducationSection from '../components/EducationSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import GoalsSection from '../components/GoalsSection.astro';
 import TimelineSection from '../components/TimelineSection.astro';
+import PersonalSection from '../components/PersonalSection.astro';
+import FAQSection from '../components/FAQSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
 import CustomCursor from '../components/CustomCursor.astro';
-import SectionMarker from '../components/SectionMarker.astro';
 ---
 
 <Layout>
   <Preloader />
   <CustomCursor />
   <ScrollProgress />
-  <SectionMarker />
 
   <main>
     <Hero />
-    <ProjectsSection />
+    <PhotoNumbers />
     <CurrentChapter />
-    <PersonalSection />
-    <EducationSection />
+    <ProjectsSection />
+    <GoalsSection />
     <TimelineSection />
+    <PersonalSection />
+    <FAQSection />
     <ContactSection />
   </main>
 </Layout>

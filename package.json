@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.0.0",
+    "@fontsource-variable/caveat": "^5.2.8",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/space-grotesk": "^5.2.10",
     "@tailwindcss/vite": "^4.0.0",
