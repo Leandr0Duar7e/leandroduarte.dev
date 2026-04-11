@@ -68,28 +68,46 @@ import familyImg from '../assets/images/family.jpg';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
 
+  const section = document.querySelector('#personal');
   const container = document.querySelector('.personal-reading-container');
   const photos = document.querySelector('.personal-photos');
-  if (container && photos) {
-    gsap.fromTo(photos, {
-      opacity: 0,
-      y: '80vh',
-      x: -200,
-      scale: 1.4,
-      rotate: -5,
-    }, {
-      opacity: 1,
-      y: '-100vh',
-      x: 200,
-      scale: 0.7,
-      rotate: 6,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: container,
-        start: '20% bottom',
-        end: 'bottom top',
-        scrub: true,
-      },
+  const readingText = container?.querySelector('.reading-text');
+
+  if (section && container && photos && readingText) {
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
+      // Pin the section when reading finishes (text bottom hits 41% viewport).
+      // Photos animate from below to above during the pinned scroll.
+      const photoTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: readingText,
+          start: 'bottom 48%',
+          end: '+=350vh',
+          pin: section,
+          pinSpacing: true,
+          scrub: true,
+          refreshPriority: 1,
+        },
+      });
+
+      // Quick fade in (first 20% of pin range)
+      photoTl.fromTo(photos, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+
+      // Movement: bottom-left (big) → top-right (small) and out
+      photoTl.fromTo(photos, {
+        y: '80vh',
+        x: -200,
+        scale: 1.4,
+        rotate: -5,
+      }, {
+        y: '-100vh',
+        x: 200,
+        scale: 0.7,
+        rotate: 6,
+        ease: 'none',
+        duration: 1,
+      }, 0);
     });
   }
 </script>

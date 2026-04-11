@@ -36,7 +36,7 @@ import marathonRun from '../assets/images/marathon-run.jpg';
     <div class="md:-mt-[100vh] pl-4 md:pl-16 lg:pl-24 w-full md:w-3/4 shrink-0 pt-[42vh] pb-[55vh]">
       <div class="flex items-start gap-8 md:gap-12">
         <p class="reading-text max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.55] tracking-tight text-justify">
-          right now i'm finishing my ai master thesis between kth and upm, while working full time as an ai engineer at mimo, a series a startup in stockholm that raised over €18m. building ai automations for accountants in go, node.js, and python with a 30 person team across stockholm and london. you can also find me failing to learn swedish, running marathons, or playing football in the absolute lowest swedish divisions.
+          right now i'm finishing my ai master thesis between kth and upm, while working full time as an ai engineer at mimo, a series a startup in stockholm that raised over &euro;18m. building ai automations for accountants in go, node.js, and python with a 30 person team across stockholm and london. you can also find me failing to learn swedish, running marathons, or playing football in the absolute lowest swedish divisions.
         </p>
         <a href="https://mimohq.com/" target="_blank" rel="noopener noreferrer" class="mimo-project-link shrink-0 mt-2 group flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300">
           <span class="text-[0.65rem] uppercase tracking-[0.25em] font-medium whitespace-nowrap">view project</span>
@@ -76,29 +76,46 @@ import marathonRun from '../assets/images/marathon-run.jpg';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
 
+  const section = document.querySelector('#current');
   const container = document.querySelector('.current-reading-container');
   const photos = document.querySelector('.current-photos');
-  if (container && photos) {
-    // Photos travel: bottom-left (big) → visible mid-scroll → top-right (small) and out
-    gsap.fromTo(photos, {
-      opacity: 0,
-      y: '80vh',
-      x: -200,
-      scale: 1.4,
-      rotate: -5,
-    }, {
-      opacity: 1,
-      y: '-100vh',
-      x: 200,
-      scale: 0.7,
-      rotate: 6,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: container,
-        start: '20% bottom',
-        end: 'bottom top',
-        scrub: true,
-      },
+  const readingText = container?.querySelector('.reading-text');
+
+  if (section && container && photos && readingText) {
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
+      // Pin the section when reading finishes (text bottom hits 41% viewport).
+      // Photos animate from below to above during the pinned scroll.
+      const photoTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: readingText,
+          start: 'bottom 48%',
+          end: '+=350vh',
+          pin: section,
+          pinSpacing: true,
+          scrub: true,
+          refreshPriority: 1,
+        },
+      });
+
+      // Quick fade in (first 20% of pin range)
+      photoTl.fromTo(photos, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+
+      // Movement: bottom-left (big) → top-right (small) and out
+      photoTl.fromTo(photos, {
+        y: '80vh',
+        x: -200,
+        scale: 1.4,
+        rotate: -5,
+      }, {
+        y: '-100vh',
+        x: 200,
+        scale: 0.7,
+        rotate: 6,
+        ease: 'none',
+        duration: 1,
+      }, 0);
     });
   }
 </script>

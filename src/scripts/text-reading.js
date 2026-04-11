@@ -14,8 +14,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const UNREAD_COLOR = '#d5d4d0';
 const READ_COLOR = '#171717';
-const READING_TOP = 48; // first line colors here
-const READING_BTM = 41; // last line colors here
+const READING_TOP = 50; // first line colors here
+const READING_BTM = 45; // last line colors here
 
 export function initTextReading(selector = '.reading-text') {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
