@@ -86,17 +86,21 @@ html.lenis body {
    ============================================ */
 @keyframes gentle-bounce {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
+  50%      { transform: translateY(10px); }
 }
 
 .hero-scroll-cue {
-  animation: gentle-bounce 2s ease-in-out infinite;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.6s ease, translate 0.6s ease;
+}
+
+.scroll-cue-arrow {
+  animation: gentle-bounce 2.5s ease-in-out infinite;
 }
 
 /* Hide once the user has scrolled past the first ~5% of the reading container */
 .hero-scroll-cue.is-hidden {
   opacity: 0;
+  translate: -40px;
   pointer-events: none;
 }
 
@@ -204,7 +208,8 @@ noscript ~ .reading-text {
   .project-card,
   .faq-block,
   [data-reveal],
-  .timeline-event {
+  .timeline-event,
+  .reading-text {
     opacity: 1 !important;
     transform: none !important;
   }
