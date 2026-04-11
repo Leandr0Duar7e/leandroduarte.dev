@@ -20,6 +20,7 @@ test-results/
 
 # Python
 .venv/
+extract-history.py
 
 # OS
 .DS_Store
