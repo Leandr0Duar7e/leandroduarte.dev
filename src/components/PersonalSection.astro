@@ -7,17 +7,10 @@ import familyImg from '../assets/images/family.jpg';
 ---
 
 <section id="personal" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
-  <div class="personal-reading-container reading-container min-h-[130vh] md:min-h-[185vh]">
-    <div class="sticky top-0 h-screen flex items-center overflow-hidden">
-      <!-- Text — left side -->
-      <div class="pl-4 md:pl-16 lg:pl-24 w-full md:w-1/2 shrink-0">
-        <p class="reading-text text-justify max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.55] tracking-tight">
-          i grew up selling fruits and vegetables at village markets since i was eight. every week until i was nineteen. no one in my family was in tech, but i wanted to lead and be the best at something. so i enrolled in the hardest mathematics programme in portugal, did 42 coding school on the side, built a tutoring center, launched a podcast, all at the same time with no safety net. that path took me from a small portuguese village to lisbon, san francisco, stockholm, madrid, and back. a double degree between kth and upm, and a stubborn belief that you can always do more than everyone says you can.
-        </p>
-      </div>
-
-      <!-- Photos — float through from bottom-left to top-right -->
-      <div class="personal-photos hidden md:flex items-end gap-6 absolute right-0 lg:right-8 top-1/2 -translate-y-1/2 opacity-0">
+  <div class="personal-reading-container reading-container relative min-h-[130vh] md:min-h-[170vh]">
+    <!-- Photos — sticky layer, stays in viewport while text scrolls -->
+    <div class="hidden md:block sticky top-0 h-screen pointer-events-none overflow-hidden">
+      <div class="personal-photos flex items-end gap-6 absolute right-0 lg:right-8 top-1/2 -translate-y-1/2 opacity-0">
         <div class="w-80 lg:w-96 aspect-[3/4] overflow-hidden bg-black/5">
           <Image
             src={kthImg}
@@ -37,6 +30,13 @@ import familyImg from '../assets/images/family.jpg';
           />
         </div>
       </div>
+    </div>
+
+    <!-- Text — scrolls naturally, overlaps sticky photo layer -->
+    <div class="md:-mt-[100vh] pl-4 md:pl-16 lg:pl-24 w-full md:w-1/2 shrink-0 pt-[42vh] pb-[55vh]">
+      <p class="reading-text text-justify max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.55] tracking-tight">
+        i grew up selling fruits and vegetables at village markets since i was eight. every week until i was nineteen. no one in my family was in tech, but i wanted to lead and be the best at something. so i enrolled in the hardest mathematics programme in portugal, did 42 coding school on the side, built a tutoring center, launched a podcast, all at the same time with no safety net. that path took me from a small portuguese village to lisbon, san francisco, stockholm, madrid, and back. a double degree between kth and upm, and a stubborn belief that you can always do more than everyone says you can.
+      </p>
     </div>
   </div>
 

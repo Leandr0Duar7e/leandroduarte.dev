@@ -5,17 +5,16 @@
 ---
 
 <section id="hero" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
-  <div class="reading-container min-h-[130vh] md:min-h-[185vh]">
-    <div class="sticky top-0 flex h-screen items-center justify-end pr-8 md:pr-24">
-      <!-- Scroll cue — left side of text, vertically centered -->
-      <div class="hero-scroll-cue absolute left-[8%] md:left-[12%] lg:left-[15%] top-1/2 -translate-y-1/2 flex flex-col items-center">
-        <span class="font-display font-bold text-sm md:text-base uppercase tracking-[0.3em] text-accent/60 [writing-mode:vertical-lr]">scroll</span>
-        <div class="w-[2px] h-24 md:h-32 bg-accent/30 my-3"></div>
-        <span class="font-display font-bold text-sm md:text-base uppercase tracking-[0.3em] text-accent/60 [writing-mode:vertical-lr]">to read</span>
-        <svg class="scroll-cue-arrow w-14 h-14 md:w-16 md:h-16 mt-3 text-accent/70" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 18l16 14 16-14"/>
-        </svg>
-      </div>
+  <div class="reading-container relative">
+    <!-- Scroll cue — centered over text, fades on scroll -->
+    <div class="hero-scroll-cue absolute inset-x-0 top-[38vh] flex flex-col items-center z-10 pointer-events-none">
+      <span class="font-display font-bold text-sm md:text-base uppercase tracking-[0.3em] text-accent/60">scroll to read</span>
+      <svg class="scroll-cue-arrow w-10 h-10 md:w-12 md:h-12 mt-2 text-accent/70" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 18l16 14 16-14"/>
+      </svg>
+    </div>
+
+    <div class="flex justify-end pr-8 md:pr-24 pt-[52vh] pb-[55vh]">
       <p class="reading-text max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.55] tracking-tight text-justify" data-precolor="14">
         portuguese, five languages, probably too many hobbies, and a serious obsession with building things. i exited my first company at twenty, moved across europe, studied mathematics and data science, and landed in tech startups shipping ai products from seed to series a. now based in stockholm, getting ready to start my own thing. <strong>my name is Leandro Duarte.</strong>
       </p>

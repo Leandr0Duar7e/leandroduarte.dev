@@ -1,6 +1,9 @@
 /**
- * Text reading/highlight effect — words light up sequentially on scroll
- * Unread words are warm gray, read words become full-contrast dark
+ * Text reading/highlight effect — words light up line-by-line at a fixed
+ * "reading line" on screen. Text scrolls naturally upward; each line's
+ * words color left-to-right as it crosses eye-level (~40% viewport).
+ * Only one line colors at a time — a sequenced timeline on a single
+ * ScrollTrigger ensures no overlap.
  */
 
 import gsap from 'gsap';
@@ -11,12 +14,14 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const UNREAD_COLOR = '#d5d4d0';
 const READ_COLOR = '#171717';
+const READING_TOP = 48; // first line colors here
+const READING_BTM = 41; // last line colors here
 
 export function initTextReading(selector = '.reading-text') {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   document.querySelectorAll(selector).forEach((el) => {
-    const split = SplitText.create(el, { type: 'words' });
+    const split = SplitText.create(el, { type: 'lines, words' });
 
     const precolor = parseInt(el.dataset.precolor, 10) || 0;
     const precolored = split.words.slice(0, precolor);
@@ -31,17 +36,28 @@ export function initTextReading(selector = '.reading-text') {
       willChange: 'color',
     });
 
-    gsap.to(remaining, {
-      color: READ_COLOR,
-      duration: 0.05,
-      ease: 'none',
-      stagger: 0.02,
+    // Build a sequenced timeline — one line at a time
+    const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: el.closest('.reading-container') || el,
-        start: 'top top',
-        end: 'bottom bottom',
+        trigger: el,
+        start: `top ${READING_TOP}%`,
+        end: `bottom ${READING_BTM}%`,
         scrub: true,
       },
+    });
+
+    split.lines.forEach((line) => {
+      const lineWords = remaining.filter((w) => line.contains(w));
+      if (!lineWords.length) return;
+
+      // Each line gets 1 unit of timeline time; words spread evenly within it
+      const step = 1 / lineWords.length;
+      tl.to(lineWords, {
+        color: READ_COLOR,
+        duration: step,
+        ease: 'none',
+        stagger: step,
+      });
     });
   });
 }
