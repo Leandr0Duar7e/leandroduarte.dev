@@ -180,14 +180,16 @@ function contactParallax() {
   const section = document.querySelector('#contact');
   if (!section) return;
 
+  const contactTrigger = { start: 'top bottom', end: 'bottom bottom', scrub: SCRUB };
+
   const headline = section.querySelector('h2');
   if (headline) {
     ft(headline, {
       scale: 0.5, yPercent: 60 * I, rotation: -4,
     }, {
-      scale: 1.12, yPercent: -30 * I, rotation: 1.5,
+      scale: 1, yPercent: 0, rotation: 0,
       ease: 'none',
-      scrollTrigger: { trigger: section, ...FULL },
+      scrollTrigger: { trigger: section, ...contactTrigger },
     });
   }
 
@@ -196,9 +198,9 @@ function contactParallax() {
     ft(subtitle, {
       yPercent: 50 * I, xPercent: -20 * IX,
     }, {
-      yPercent: -25 * I, xPercent: 10 * IX,
+      yPercent: 0, xPercent: 0,
       ease: 'none',
-      scrollTrigger: { trigger: section, ...FULL },
+      scrollTrigger: { trigger: section, ...contactTrigger },
     });
   }
 
@@ -208,9 +210,9 @@ function contactParallax() {
     ft(link, {
       yPercent: 35 * I * d, xPercent: -12 * IX * d,
     }, {
-      yPercent: -20 * I * d, xPercent: 8 * IX * d,
+      yPercent: 0, xPercent: 0,
       ease: 'none',
-      scrollTrigger: { trigger: section, ...FULL },
+      scrollTrigger: { trigger: section, ...contactTrigger },
     });
   });
 
@@ -219,9 +221,9 @@ function contactParallax() {
     ft(footer, {
       yPercent: 45 * I, xPercent: -10 * IX,
     }, {
-      yPercent: -15 * I, xPercent: 8 * IX,
+      yPercent: 0, xPercent: 0,
       ease: 'none',
-      scrollTrigger: { trigger: section, ...FULL },
+      scrollTrigger: { trigger: section, ...contactTrigger },
     });
   }
 }
