@@ -21,8 +21,9 @@ export function initTimeline() {
   const earthMover = document.querySelector('.timeline-earth-mover');
   if (!container || !track || !events.length) return;
 
-  // Calculate horizontal scroll distance
-  const totalWidth = track.scrollWidth - window.innerWidth;
+  // Calculate horizontal scroll distance from last event's actual position
+  const lastEvent = events[events.length - 1];
+  const totalWidth = lastEvent.getBoundingClientRect().right - window.innerWidth + 200;
 
   // Main horizontal scroll timeline
   const tl = gsap.timeline({
