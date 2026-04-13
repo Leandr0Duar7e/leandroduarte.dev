@@ -17,8 +17,13 @@ const READ_COLOR = '#171717';
 const READING_TOP = 50; // first line colors here
 const READING_BTM = 45; // last line colors here
 
-export function initTextReading(selector = '.reading-text') {
+export async function initTextReading(selector = '.reading-text') {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Wait for fonts to load so SplitText measures correct line widths.
+  // Without this, fallback font metrics cause wrong line breaks that persist
+  // after the real font swaps in — producing the random layout glitch.
+  await document.fonts.ready;
 
   document.querySelectorAll(selector).forEach((el) => {
     const split = SplitText.create(el, { type: 'lines, words' });
