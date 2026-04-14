@@ -44,11 +44,11 @@ export function initPreloader() {
   const tl = gsap.timeline();
 
   tl.to([labelEl, numberEl].filter(Boolean), {
-    y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.1,
+    y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.08,
   }, 0);
 
-  const mainStart = 0.4;
-  const mainDuration = 4.5;
+  const mainStart = 0.33;
+  const mainDuration = 3.74;
 
   tl.to(counter, {
     value: 100, duration: mainDuration, ease: 'steps(20)',
@@ -892,11 +892,11 @@ function revealContent(preloader, rocketState) {
     portraitCanvas.style.cssText = 'position:absolute;inset:0;z-index:10;pointer-events:none;';
     inner.appendChild(portraitCanvas);
     const pCells = buildShuffledGrid(rect.width, rect.height, pixelSize);
-    gsap.delayedCall(1.15, () => {
-      pixelDissolve(pCtx, pCells, pixelSize, 1.2, 'power2.inOut', () => portraitCanvas.remove());
+    gsap.delayedCall(0.96, () => {
+      pixelDissolve(pCtx, pCells, pixelSize, 1.0, 'power2.inOut', () => portraitCanvas.remove());
     });
   }
 
-  gsap.delayedCall(0.8, () => { document.documentElement.classList.add('loaded'); });
-  pixelDissolve(ctx, cells, pixelSize, 1.4, 'power2.inOut', () => canvas.remove());
+  gsap.delayedCall(0.66, () => { document.documentElement.classList.add('loaded'); });
+  pixelDissolve(ctx, cells, pixelSize, 1.16, 'power2.inOut', () => canvas.remove());
 }
