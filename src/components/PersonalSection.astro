@@ -9,7 +9,7 @@ import familyImg from '../assets/images/family.jpg';
 <section id="personal" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
   <div class="personal-reading-container reading-container relative min-h-[130vh] md:min-h-[170vh]">
     <!-- Photos — sticky layer, stays in viewport while text scrolls -->
-    <div class="hidden md:block sticky top-0 h-screen pointer-events-none overflow-hidden">
+    <div class="hidden md:block sticky top-0 h-screen pointer-events-none overflow-hidden z-10">
       <div class="personal-photos flex items-end gap-6 absolute right-0 lg:right-8 top-1/2 -translate-y-1/2 opacity-0">
         <div class="w-80 lg:w-96 aspect-[3/4] overflow-hidden bg-black/5">
           <Image
@@ -33,9 +33,9 @@ import familyImg from '../assets/images/family.jpg';
     </div>
 
     <!-- Text — scrolls naturally, overlaps sticky photo layer -->
-    <div class="md:-mt-[100vh] pl-4 md:pl-16 lg:pl-24 w-full md:w-1/2 shrink-0 pt-[42vh] pb-[55vh]">
-      <p class="reading-text max-w-[50ch] text-[clamp(1.1rem,2.5vw,1.75rem)] leading-[1.55] tracking-tight">
-        i grew up selling vegetables at my village markets in portugal since i was eight. every week until i was nineteen. no one around me was in tech, but i wanted to lead and be the best at something. so i enrolled in the hardest mathematics programme in portugal and sat next to international olympiad winners. i wasn't going to out-math them. so i out-worked them. coding school, a business, a podcast, all at the same time with no safety net. that mindset took me further than any degree ever could.
+    <div class="md:-mt-[100vh] flex justify-center w-full shrink-0 pt-[42vh] pb-[55vh] relative z-0">
+      <p class="reading-text max-w-[50ch] text-[clamp(1.25rem,2.8vw,1.9rem)] leading-[1.7] tracking-tight text-justify">
+        i started working when i was eight. selling vegetables at local markets. every weekend. loading the van on friday nights, up before the sun on saturdays, selling, same thing on sunday. i did that for over a decade. and in between i was pushing to be the best student in school, because that felt like the one thing that could actually change my path. i didn't know what a startup was. i just knew that if i showed up earlier and worked harder than everyone around me, something would eventually open up. and it always did. that rhythm never left me. you stop seeing hard as hard. it's just what you do. wake up earlier, stay later, find a way. believe that effort compounds if you never stop showing up. that shaped everything. the way i think, the way i build, the way i bet on myself. and that keeps me going.
       </p>
     </div>
   </div>

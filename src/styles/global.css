@@ -181,6 +181,14 @@ section video {
 }
 
 /* ============================================
+   SplitText — keep word wrappers inline so
+   text-align: justify works correctly
+   ============================================ */
+.reading-text div {
+  display: inline !important;
+}
+
+/* ============================================
    Noscript fallback — show hidden elements
    ============================================ */
 noscript ~ .reading-text {
