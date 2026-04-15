@@ -9,7 +9,7 @@ import marathonRun from '../assets/images/marathon-run.jpg';
 <section id="current" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
   <div class="current-reading-container reading-container relative min-h-[130vh] md:min-h-[170vh]">
     <!-- Photos — sticky layer, stays in viewport while text scrolls -->
-    <div class="hidden md:block sticky top-0 h-screen pointer-events-none overflow-hidden">
+    <div class="hidden md:block sticky top-0 h-screen pointer-events-none overflow-hidden z-10">
       <div class="current-photos flex items-end gap-6 absolute right-0 lg:right-8 top-1/2 -translate-y-1/2 opacity-0">
         <div class="w-72 lg:w-80 aspect-[3/4] overflow-hidden bg-black/5">
           <Image
@@ -33,7 +33,7 @@ import marathonRun from '../assets/images/marathon-run.jpg';
     </div>
 
     <!-- Text — scrolls naturally, overlaps sticky photo layer -->
-    <div class="md:-mt-[100vh] pl-4 md:pl-16 lg:pl-24 w-full md:w-3/4 shrink-0 pt-[42vh] pb-[55vh]">
+    <div class="md:-mt-[100vh] pl-4 md:pl-16 lg:pl-24 w-full md:w-3/4 shrink-0 pt-[42vh] pb-[55vh] relative z-0">
       <div class="flex items-start gap-8 md:gap-12">
         <p class="reading-text max-w-[50ch] text-[clamp(1.25rem,2.8vw,1.9rem)] leading-[1.7] tracking-tight text-justify">
           right now i'm working full time as an ai engineer at mimo, a series a startup in stockholm that raised over $25m. building ai automations for accountants in go, node.js, and python with a 30 person team across stockholm and london. you can also find me finishing my ai master thesis between kth and upm, running marathons, failing to learn swedish, or playing football on some scandinavian pitch.
