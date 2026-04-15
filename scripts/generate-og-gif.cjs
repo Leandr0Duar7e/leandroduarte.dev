@@ -21,10 +21,9 @@ const FRAME_DELAY = 50; // ms between frames (50ms = 20fps)
 const FIG_SCALE = 4.5;
 const CYCLE_DUR = 0.7; // seconds per walk cycle (matches preloader)
 
-// Stickman walks from left to right within the safe zone
-const WALK_START_X = 200;
-const WALK_END_X = 1000;
-const GROUND_Y = HEIGHT * 0.64; // slightly below center
+// Stickman walks in place, centered in the frame
+const CENTER_X = WIDTH / 2;
+const GROUND_Y = HEIGHT * 0.64;
 
 // ── Helpers (ported from preloader.js) ──
 
@@ -144,9 +143,8 @@ for (let i = 0; i < FRAME_COUNT; i++) {
   // Time for this frame
   const t = (i / FRAME_COUNT) * totalDuration;
 
-  // X position: walk across the frame
-  const progress = i / FRAME_COUNT;
-  const x = WALK_START_X + progress * (WALK_END_X - WALK_START_X);
+  // Stickman stays centered, walks in place
+  const x = CENTER_X;
 
   // Draw stickman
   ctx.strokeStyle = STROKE_COLOR;
