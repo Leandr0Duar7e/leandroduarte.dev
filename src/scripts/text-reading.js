@@ -26,6 +26,11 @@ export async function initTextReading(selector = '.reading-text') {
   await document.fonts.ready;
 
   document.querySelectorAll(selector).forEach((el) => {
+    // Skip elements hidden via display:none (e.g. the mobile/desktop reading-text variant
+    // currently off-screen). SplitText on a zero-box element wastes CPU and attaches a
+    // ScrollTrigger to a trigger with no measurable geometry.
+    if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return;
+
     const split = SplitText.create(el, { type: 'lines, words' });
 
     const precolor = parseInt(el.dataset.precolor, 10) || 0;

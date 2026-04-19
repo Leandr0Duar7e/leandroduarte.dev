@@ -7,7 +7,7 @@
 import gsap from 'gsap';
 
 /* ═══ Config ═══ */
-const STAGES = [
+const STAGES_DESKTOP = [
   { name: 'walk',    start: 0,    end: 0.10 },
   { name: 'skate',   start: 0.10, end: 0.32 },
   { name: 'ramp',    start: 0.32, end: 0.50 },
@@ -15,12 +15,34 @@ const STAGES = [
   { name: 'rocket',  start: 0.72, end: 1.00 },
 ];
 
+// Mobile: skate → rocket only. Skips walk / ramp / cyclist for a shorter, punchier intro.
+const STAGES_MOBILE = [
+  { name: 'skate',  start: 0,    end: 0.55 },
+  { name: 'rocket', start: 0.55, end: 1.00 },
+];
+
+let STAGES = STAGES_DESKTOP;
+let isMobilePreloader = false;
+
 export function initPreloader() {
   const numberEl  = document.querySelector('.preloader__number');
   const labelEl   = document.querySelector('.preloader__label');
   const preloader = document.querySelector('.preloader');
   const canvas    = document.querySelector('.preloader__canvas');
   if (!preloader || !numberEl || !canvas) return;
+
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  STAGES = isMobile ? STAGES_MOBILE : STAGES_DESKTOP;
+  isMobilePreloader = isMobile;
+
+  // Accessibility skip: respect reduced-motion preference.
+  if (prefersReducedMotion) {
+    preloader.style.display = 'none';
+    document.documentElement.classList.add('loaded');
+    return;
+  }
 
   const ctx = canvas.getContext('2d');
 
@@ -47,11 +69,14 @@ export function initPreloader() {
     y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.08,
   }, 0);
 
-  const mainStart = 0.33;
-  const mainDuration = 3.74;
+  const mainStart = isMobile ? 0.2 : 0.33;
+  const mainDuration = isMobile ? 2.2 : 3.74;
+  const counterSteps = isMobile ? 'steps(12)' : 'steps(20)';
+  const rocketStageStart = STAGES[STAGES.length - 1].start;
+  const rocketStageSpan = 1 - rocketStageStart;
 
   tl.to(counter, {
-    value: 100, duration: mainDuration, ease: 'steps(20)',
+    value: 100, duration: mainDuration, ease: counterSteps,
     onUpdate() {
       const v = Math.round(counter.value);
       numberEl.textContent = v;
@@ -61,7 +86,7 @@ export function initPreloader() {
         const cw = W(), ch = H();
         const groundY = ch * 0.75;
         const figX = 30 + p * (cw - 60);
-        const rocketProgress = (p - 0.72) / 0.28;
+        const rocketProgress = (p - rocketStageStart) / rocketStageSpan;
         let baseLiftY = 0;
         if (rocketProgress > 0.15) {
           const liftP = (rocketProgress - 0.15) / 0.85;
@@ -75,14 +100,14 @@ export function initPreloader() {
         const dpdt = 1 / mainDuration;
         const vx = (cw - 60) * dpdt; // horizontal px/s
         // dy/dt of liftY: d/dt[liftP³ × 500] = 3×liftP²×500 × dliftP/dt
-        // dliftP/dt = (1/0.85) × (1/0.28) × dpdt
-        const dliftPdt = dpdt / (0.85 * 0.28);
+        // dliftP/dt = (1/0.85) × (1/rocketStageSpan) × dpdt
+        const dliftPdt = dpdt / (0.85 * rocketStageSpan);
         const liftP = rocketProgress > 0.15 ? (rocketProgress - 0.15) / 0.85 : 0;
         const vy = 3 * liftP * liftP * 500 * dliftPdt; // upward px/s
 
         tl.kill();
         cancelAnimationFrame(rafId);
-        revealContent(preloader, { screenX, screenY, vx, vy });
+        revealContent(preloader, { screenX, screenY, vx, vy }, isMobile);
       }
     },
   }, mainStart);
@@ -373,11 +398,16 @@ function drawSkateboard(ctx, x, y, boardLen, angle, opacity) {
 }
 
 function drawSkater(ctx, x, gy, t, p) {
-  const sp = (p - 0.10) / 0.22; // 0→1 within skate stage
+  const stage = STAGES.find(s => s.name === 'skate');
+  const sp = (p - stage.start) / (stage.end - stage.start); // 0→1 within skate stage
 
-  if (sp < 0.15) {
+  // Mobile skips the walk stage, so the hop-onto-board is the only intro the viewer sees —
+  // widen the transition window so it reads clearly instead of flashing by.
+  const transitionFrac = isMobilePreloader ? 0.35 : 0.15;
+
+  if (sp < transitionFrac) {
     // ── Walk→Skate transition: hop onto board ──
-    const tp = sp / 0.15; // 0→1 within transition
+    const tp = sp / transitionFrac; // 0→1 within transition
     const hopY = -Math.sin(tp * Math.PI) * 12; // parabolic hop
     const boardOpacity = Math.min(1, tp * 2); // board fades in
     const boardSlideY = (1 - tp) * 8; // board slides up from below
@@ -695,7 +725,8 @@ function solveIK(x1, y1, x2, y2, len1, len2, bendDir) {
 
 /* ═══ ROCKET ═══ */
 function drawRocket(ctx, x, gy, t, p) {
-  const rocketProgress = (p - 0.72) / 0.28;
+  const stage = STAGES.find(s => s.name === 'rocket');
+  const rocketProgress = (p - stage.start) / (stage.end - stage.start);
 
   let shakeX = 0, liftY = 0;
   const shakeIntensity = rocketProgress < 0.15 ? 4 : 2;
@@ -849,10 +880,15 @@ function animateRocketExit(ctx, canvas, state, w, h) {
   requestAnimationFrame(tick);
 }
 
-function revealContent(preloader, rocketState) {
+function revealContent(preloader, rocketState, isMobile = false) {
   const w = window.innerWidth;
   const h = window.innerHeight;
   const pixelSize = Math.max(18, Math.ceil(w / 50));
+
+  const portraitDelay = isMobile ? 0.50 : 0.96;
+  const portraitDuration = isMobile ? 0.55 : 1.0;
+  const loadedDelay = isMobile ? 0.28 : 0.66;
+  const mainDissolveDuration = isMobile ? 0.65 : 1.16;
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -892,11 +928,11 @@ function revealContent(preloader, rocketState) {
     portraitCanvas.style.cssText = 'position:absolute;inset:0;z-index:10;pointer-events:none;';
     inner.appendChild(portraitCanvas);
     const pCells = buildShuffledGrid(rect.width, rect.height, pixelSize);
-    gsap.delayedCall(0.96, () => {
-      pixelDissolve(pCtx, pCells, pixelSize, 1.0, 'power2.inOut', () => portraitCanvas.remove());
+    gsap.delayedCall(portraitDelay, () => {
+      pixelDissolve(pCtx, pCells, pixelSize, portraitDuration, 'power2.inOut', () => portraitCanvas.remove());
     });
   }
 
-  gsap.delayedCall(0.66, () => { document.documentElement.classList.add('loaded'); });
-  pixelDissolve(ctx, cells, pixelSize, 1.16, 'power2.inOut', () => canvas.remove());
+  gsap.delayedCall(loadedDelay, () => { document.documentElement.classList.add('loaded'); });
+  pixelDissolve(ctx, cells, pixelSize, mainDissolveDuration, 'power2.inOut', () => canvas.remove());
 }

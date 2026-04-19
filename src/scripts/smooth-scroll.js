@@ -26,6 +26,7 @@ export function initSmoothScroll() {
     easing: (t) => t,                          // linear — no acceleration curve at all
     wheelMultiplier: 0.7,
     touchMultiplier: 1,
+    syncTouch: false,                          // native iOS momentum beats Lenis emulation
   });
 
   // Sync Lenis with GSAP ScrollTrigger

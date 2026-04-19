@@ -20,6 +20,7 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
     <ProjectCard
       title="Sonant AI"
       hook="AI startup building voice agents. joined as second engineer. raised ~$5m. moved to san francisco."
+      hookMobile="AI startup building voice agents. joined as second engineer."
       link="https://www.sonant.ai/"
     >
       <div class="mt-10 space-y-6">
@@ -34,7 +35,10 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
           />
         </div>
         <!-- Short paragraph -->
-        <p class="text-sm text-black/45 max-w-3xl leading-relaxed">
+        <p class="md:hidden text-sm text-black/45 max-w-3xl leading-relaxed">
+          in a small team, you do everything. shipped python by morning, ran client calls by afternoon.
+        </p>
+        <p class="hidden md:block text-sm text-black/45 max-w-3xl leading-relaxed">
           in a small team, you do everything. i shipped python and LLM pipelines in the morning, and ran client calls in the afternoon. we doubled the team on my time there.
         </p>
       </div>
@@ -46,11 +50,15 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
     <ProjectCard
       title="Tenho Média Pa'Isto"
       hook="started a podcast to market my tutoring center. it became portugal's leading youth career guidance channel."
+      hookMobile="a podcast i started to market my tutoring center. became portugal's leading youth career guidance channel."
       link="https://www.youtube.com/c/TenhoMediaPaIsto"
     >
       <div class="mt-10 space-y-8">
         <!-- Description text first -->
-        <p class="text-sm text-black/45 max-w-2xl leading-relaxed">
+        <p class="md:hidden text-sm text-black/45 max-w-2xl leading-relaxed">
+          led a five-person team and produced every episode for 2.5 years.
+        </p>
+        <p class="hidden md:block text-sm text-black/45 max-w-2xl leading-relaxed">
           created the concept, led a five-person team, and produced every episode for 2.5 years. young people across portugal watched this to figure out what to do with their lives.
         </p>
 
@@ -83,15 +91,15 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
               muted
               playsinline
               loop
-              preload="none"
+              preload="metadata"
               class="h-full w-full object-cover"
               data-autoplay-on-scroll
             ></video>
-            <button class="audio-toggle absolute bottom-3 right-3 z-10 flex items-center justify-center w-8 h-8 bg-black/60 text-white text-xs hover:bg-black/80 transition-colors" aria-label="Toggle sound">
+            <button class="audio-toggle absolute bottom-3 right-3 z-10 flex items-center justify-center w-11 h-11 md:w-8 md:h-8 bg-black/60 text-white text-xs hover:bg-black/80 transition-colors" aria-label="Toggle sound">
               <span class="audio-toggle__icon">🔇</span>
             </button>
           </div>
-          <div class="aspect-video overflow-hidden bg-black/5">
+          <div class="hidden md:block aspect-video overflow-hidden bg-black/5">
             <Image
               src={tmpiStudio}
               alt="Tenho Média Pa'Isto studio"
@@ -110,6 +118,7 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
     <ProjectCard
       title="Online Tutoring Center"
       hook="built portugal's first fully online tutoring center. covid hit and every tutoring center was stuck offline and had terrible websites. i took the opportunity. scaled to 20+ tutors and 100+ students, and sold the business within a year. now operates as Portal da Sabedoria."
+      hookMobile="built portugal's first fully online tutoring center. covid hit and every tutoring center was stuck offline. i took the opportunity. scaled to 20+ tutors and 100+ students, and sold the business within a year."
       link="https://www.centrodeexplicacoesonline.pt/"
     >
       <div class="mt-10">
@@ -126,7 +135,7 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
             <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">&lt;1yr</span>
             <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">to exit</span>
           </div>
-          <div>
+          <div class="hidden md:block">
             <span class="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none text-accent">20</span>
             <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">years old</span>
           </div>
@@ -163,7 +172,7 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
         </p>
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           <span class="text-[10px] uppercase tracking-[0.15em] text-accent">Web Summit 2022 Alpha Startup</span>
-          <span class="text-[10px] uppercase tracking-[0.15em] text-accent">Draper University</span>
+          <span class="hidden md:inline text-[10px] uppercase tracking-[0.15em] text-accent">Draper University</span>
         </div>
         <a
           href="https://hash-store.gitbook.io/hash-game-store-whitepaper/"

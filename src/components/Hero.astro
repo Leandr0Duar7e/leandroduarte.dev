@@ -6,13 +6,13 @@
 
 <section id="hero" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24">
   <div class="reading-container relative">
-    <div class="flex flex-col items-center pt-[46vh] pb-[55vh]">
+    <div class="flex flex-col items-center pt-[46vh] pb-[25vh] md:pb-[55vh]">
       <p class="reading-text max-w-[50ch] text-[clamp(1.25rem,2.8vw,1.9rem)] leading-[1.7] tracking-tight text-justify" data-precolor="17">
         portuguese mathematician, five startups, four degrees, probably too many hobbies, and a serious obsession with building things. i exited my first business at twenty, moved from lisbon to san francisco, studied mathematics and data science, and landed in tech startups shipping ai products from seed to series a. currently building in stockholm. <strong>my name is Leandro Duarte.</strong>
       </p>
 
-      <!-- Scroll cue — below text, fades on scroll -->
-      <div class="hero-scroll-cue flex flex-col items-center mt-16 pointer-events-none">
+      <!-- Scroll cue — fixed at viewport bottom on mobile so it's visible on load; inline after text on desktop -->
+      <div class="hero-scroll-cue flex flex-col items-center pointer-events-none fixed inset-x-0 bottom-8 z-30 md:static md:inset-auto md:bottom-auto md:z-auto md:mt-16">
         <span class="font-display font-bold text-sm md:text-base uppercase tracking-[0.3em] text-accent/60">scroll to read</span>
         <svg class="scroll-cue-arrow w-10 h-10 md:w-12 md:h-12 mt-2 text-accent/70" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 18l16 14 16-14"/>
@@ -22,7 +22,7 @@
   </div>
 </section>
 
-<div class="signature-fixed fixed bottom-6 right-8 z-40 pointer-events-none select-none">
+<div class="signature-fixed hidden md:block fixed bottom-6 right-8 z-40 pointer-events-none select-none">
   <span class="font-signature text-xl md:text-2xl text-black/20 tracking-wide">Leandro Duarte</span>
 </div>
 

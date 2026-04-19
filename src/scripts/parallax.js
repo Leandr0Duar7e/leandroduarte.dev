@@ -37,9 +37,13 @@ export function initParallax() {
       currentParallax();
       personalParallax();
       goalsParallax();
-      faqParallax();
+      // Mobile: skip FAQ parallax — it conflicts with the accordion's scrollHeight changes
+      // and barely renders in the narrow viewport anyway.
+      if (!isMobile) faqParallax();
       contactParallax();
-      initVelocitySkew();
+      // Velocity-skew adds a per-frame gsap.ticker loop that does layout reads.
+      // Net INP hit on low-end Android for a subtle desktop-only effect — mobile skips it.
+      if (!isMobile) initVelocitySkew();
     });
   }
 

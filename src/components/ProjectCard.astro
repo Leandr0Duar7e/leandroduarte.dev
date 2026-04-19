@@ -5,15 +5,23 @@
 interface Props {
   title: string;
   hook: string;
+  hookMobile?: string;
   link?: string;
 }
 
-const { title, hook, link } = Astro.props;
+const { title, hook, hookMobile, link } = Astro.props;
 ---
 
 <article class="project-card border-t border-black/[0.08] pt-10">
   <h3 class="text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.05] tracking-tight">{title}</h3>
-  <p class="mt-4 max-w-2xl text-[clamp(0.875rem,1.5vw,1.125rem)] text-black/40 leading-relaxed">{hook}</p>
+  {hookMobile ? (
+    <>
+      <p class="mt-4 md:hidden max-w-2xl text-[clamp(0.875rem,1.5vw,1.125rem)] text-black/40 leading-relaxed">{hookMobile}</p>
+      <p class="mt-4 hidden md:block max-w-2xl text-[clamp(0.875rem,1.5vw,1.125rem)] text-black/40 leading-relaxed">{hook}</p>
+    </>
+  ) : (
+    <p class="mt-4 max-w-2xl text-[clamp(0.875rem,1.5vw,1.125rem)] text-black/40 leading-relaxed">{hook}</p>
+  )}
   <slot />
   {link && (
     <a

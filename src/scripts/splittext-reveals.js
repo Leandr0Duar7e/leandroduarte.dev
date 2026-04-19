@@ -36,13 +36,14 @@ function initScrollReveals() {
   );
 
   revealTargets.forEach((el) => {
+    const start = el.dataset.revealStart || 'top 88%';
     gsap.from(el, {
       opacity: 0,
       duration: 0.8,
       ease: 'power2.out',
       scrollTrigger: {
         trigger: el,
-        start: 'top 88%',
+        start,
         toggleActions: 'play none none none',
       },
     });

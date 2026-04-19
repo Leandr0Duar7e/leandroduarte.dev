@@ -97,7 +97,7 @@ const events = [
     <h2 class="text-sm uppercase tracking-widest text-black/40">Timeline</h2>
     <div class="mt-12 space-y-6 border-l border-black/10 pl-6">
       {events.map((event) => (
-        <div class="timeline-event-mobile" data-reveal>
+        <div class="timeline-event-mobile" data-reveal data-reveal-start="top 70%">
           <span class="text-xs text-accent uppercase tracking-widest tabular-nums">{event.year}</span>
           <p class="mt-1 text-sm text-black/60 leading-snug">{event.text}</p>
         </div>
