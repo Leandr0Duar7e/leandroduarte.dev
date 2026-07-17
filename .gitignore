@@ -13,6 +13,7 @@ node_modules/
 # Claude Code
 .claude/
 CLAUDE.local.md
+CLAUDE.md
 
 # Planning/reference docs (not needed for build)
 docs/
