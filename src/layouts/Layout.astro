@@ -38,6 +38,9 @@ const {
 
     <title>{title}</title>
 
+    <!-- Cloudflare Web Analytics (cookieless; token is public by design) -->
+    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b3dfc31e5c44d279d042767e0452b7b"}'></script>
+
     <!-- Noscript: show all GSAP-hidden elements, hide preloader -->
     <noscript>
       <style>
