@@ -10,6 +10,35 @@ const {
   title = 'Leandro Duarte',
   description = 'i build things and sometimes they work. getting better at it.',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+// Structured data: facts only from the visible page (name, links, hero line)
+const personLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://leandroduarte.dev/#website',
+      url: 'https://leandroduarte.dev/',
+      name: 'Leandro Duarte',
+      inLanguage: 'en',
+      publisher: { '@id': 'https://leandroduarte.dev/#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://leandroduarte.dev/#person',
+      name: 'Leandro Duarte',
+      url: 'https://leandroduarte.dev/',
+      email: 'mailto:hey@leandroduarte.dev',
+      nationality: { '@type': 'Country', name: 'Portugal' },
+      sameAs: [
+        'https://www.linkedin.com/in/leandro-oliveira-duarte/',
+        'https://github.com/Leandr0Duar7e',
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -18,6 +47,9 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content="Leandro Duarte" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
 
     <!-- OpenGraph (static PNG for WhatsApp, LinkedIn, iMessage, Facebook, Slack) -->
     <meta property="og:title" content={title} />
@@ -27,6 +59,10 @@ const {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Leandro Duarte" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:alt" content="A stick figure running across a line, with leandroduarte.dev in the corner" />
     <!-- Twitter/Discord (animated GIF, overrides og:image for these platforms) -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -37,6 +73,8 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <title>{title}</title>
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
 
     <!-- Cloudflare Web Analytics (cookieless; token is public by design) -->
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b3dfc31e5c44d279d042767e0452b7b"}'></script>

@@ -63,8 +63,9 @@
 <script>
   document.querySelectorAll('.faq-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
-      const answer = btn.nextElementSibling;
-      const icon = btn.querySelector('.faq-icon');
+      const answer = btn.nextElementSibling as HTMLElement | null;
+      const icon = btn.querySelector<HTMLElement>('.faq-icon');
+      if (!answer || !icon) return;
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!isOpen));
       if (isOpen) {
