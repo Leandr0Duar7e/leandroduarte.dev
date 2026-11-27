@@ -39,13 +39,25 @@ import marathonRun from '../assets/images/marathon-run.jpg';
       <div class="flex flex-col md:flex-row items-start gap-6 md:gap-12">
         <!-- Mobile-only short copy -->
         <p class="reading-text md:hidden max-w-[50ch] text-[clamp(1.25rem,2.8vw,1.9rem)] leading-[1.7] tracking-tight text-justify">
-          right now i'm working full time as an ai engineer at mimo, a series a startup in stockholm, building ai automations for accountants. you can also find me finishing my ai master thesis, running marathons, failing to learn swedish, or playing football on some scandinavian pitch.
+          right now i'm an ai engineer at mimo, a series a fintech startup in stockholm, building ai agents for accountants. you can also find me building ai side projects, running ultra marathons, failing to learn swedish, or playing football on some scandinavian pitch.
         </p>
         <!-- Desktop-only full copy -->
         <p class="reading-text reading-text-full hidden md:block max-w-[50ch] text-[clamp(1.25rem,2.8vw,1.9rem)] leading-[1.7] tracking-tight text-justify">
-          right now i'm working full time as an ai engineer at mimo, a series a startup in stockholm that raised over $25m. building ai automations for accountants in go, node.js, and python with a 30 person team across stockholm and london. you can also find me finishing my ai master thesis between kth and upm, running marathons, failing to learn swedish, or playing football on some scandinavian pitch.
+          right now i'm an ai engineer at mimo, a series a fintech startup in stockholm, building ai agents for accountants in go, node.js, and python with a 30 person team across stockholm and london. you can also find me building ai side projects, running ultra marathons, failing to learn swedish, or playing football on some scandinavian pitch.
         </p>
-        <a href="https://mimohq.com/" target="_blank" rel="noopener noreferrer" class="mimo-project-link md:shrink-0 mt-2 group flex flex-row md:flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300">
+        <a href="https://mimohq.com/" target="_blank" rel="noopener noreferrer" aria-label="View project: Mimo website (opens in new tab)" class="mimo-project-link md:shrink-0 mt-2 md:mt-[calc(clamp(1.25rem,2.8vw,1.9rem)*0.473)] group flex flex-row md:flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300">
+          <!-- md:mt on the link = paragraph font-size × 0.473: Inter's baseline sits
+               ~1.20em below the line-box top at line-height 1.7, minus its 0.7275em
+               ascender, so the M's top lines up with the first line's letter tops.
+               Mimo "M". viewBox is cropped to the M so it sizes like an icon; the brand
+               tile (#ACD394, rx 119 on 444, as in Mimo's symbol) is drawn outside that
+               box via overflow-visible and fades in on hover, with the M turning #131319. -->
+          <svg class="w-5 md:w-7 aspect-[274/255] h-auto mr-1 md:mr-0 md:mb-2 overflow-visible text-current group-hover:text-[#131319] transition-colors duration-300" viewBox="82 94 274 255" fill="currentColor" aria-hidden="true" focusable="false">
+            <rect width="444" height="444" rx="119" fill="#ACD394" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <path d="M355.572 98.3892H291.034V348.871H355.572V98.3892Z" />
+            <path d="M127.776 94.3501L82.1401 139.986L222.286 280.132L267.922 234.496L127.776 94.3501Z" />
+            <path d="M153.556 232.294H89.0176V348.854H153.556V232.294Z" />
+          </svg>
           <span class="text-[0.65rem] uppercase tracking-[0.25em] font-medium whitespace-nowrap">view project</span>
           <svg class="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M7 17L17 7M17 7H7M17 7V17" />
