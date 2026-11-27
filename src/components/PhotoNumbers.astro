@@ -4,13 +4,23 @@
 // Layout: side-by-side on desktop, stacked on mobile.
 import { Image } from 'astro:assets';
 import heroPortrait from '../assets/images/hero-portrait.jpg';
+
+// The numbers, top to bottom. Edit or reorder freely.
+// accent: true paints the number orange. In a label, " · " marks the
+// preferred line break when it doesn't fit on one line (mobile).
+const numbers = [
+  { value: '6+', label: 'years building in startups', accent: true },
+  { value: '20', label: 'age of first exit' },
+  { value: '5', label: 'languages' },
+  { value: '100K', label: 'my next ultra trail · jan 2027 · 2,738m up' },
+];
 ---
 
 <section id="photo-numbers" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24 py-24 md:py-32">
 
   <!-- Ghost decorative number — background texture -->
   <div class="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <span class="text-[clamp(20rem,50vw,60rem)] font-bold leading-[0.8] text-black/[0.03] absolute -top-[10%] -right-[8%]">5</span>
+    <span class="text-[clamp(20rem,50vw,60rem)] font-bold leading-[0.8] text-black/[0.03] absolute -top-[10%] -right-[8%]">6</span>
   </div>
 
   <div class="relative z-10 grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-16 md:gap-12 lg:gap-20 items-center max-w-6xl">
@@ -32,30 +42,18 @@ import heroPortrait from '../assets/images/hero-portrait.jpg';
     <!-- Numbers column -->
     <div class="order-2 flex flex-col gap-12 md:gap-14">
 
-      <div data-reveal>
-        <span class="block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight font-display text-accent">5</span>
-        <span class="mt-2 block text-xs uppercase tracking-[0.2em] text-black/30">startup teams</span>
-      </div>
-
-      <div data-reveal>
-        <span class="block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight font-display">+$30M</span>
-        <span class="mt-2 block text-xs uppercase tracking-[0.2em] text-black/30">raised by these</span>
-      </div>
-
-      <div data-reveal>
-        <span class="block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight font-display">20</span>
-        <span class="mt-2 block text-xs uppercase tracking-[0.2em] text-black/30">age of first exit</span>
-      </div>
-
-      <div data-reveal>
-        <span class="block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight font-display">3:34</span>
-        <span class="mt-2 block text-xs uppercase tracking-[0.2em] text-black/30">marathon time</span>
-      </div>
-
-      <div data-reveal>
-        <span class="block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight font-display">5</span>
-        <span class="mt-2 block text-xs uppercase tracking-[0.2em] text-black/30">languages</span>
-      </div>
+      {numbers.map(({ value, label, accent }) => (
+        <div data-reveal>
+          <span class:list={['block text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-tight font-display', { 'text-accent': accent }]}>{value}</span>
+          <span class="mt-2 block text-xs uppercase tracking-[0.2em] text-black/30">
+            {label.includes(' · ')
+              ? label.split(' · ').map((part, i, parts) => (
+                  <>{i > 0 && ' '}<span class="whitespace-nowrap">{part}{i < parts.length - 1 && ' ·'}</span></>
+                ))
+              : label}
+          </span>
+        </div>
+      ))}
 
     </div>
 
