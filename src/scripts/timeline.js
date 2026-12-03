@@ -68,9 +68,24 @@ const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
 // odometer wheel: the digit rests, then rolls only in a narrow window around the year change
 const wheelEase = (f) => smoothstep(clamp((f - 0.35) / 0.3, 0, 1));
 
+// Mobile list: an orange line fills down the rail as you scroll through it.
+function initMobileTimeline() {
+  const list = document.querySelector('.tl-mobile-list');
+  const fill = list?.querySelector('.tl-mobile-fill');
+  if (!fill || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.fromTo(fill, { height: '0%' }, {
+    height: '100%',
+    ease: 'none',
+    scrollTrigger: { trigger: list, start: 'top 60%', end: 'bottom 60%', scrub: true },
+  });
+}
+
 export function initTimeline() {
   const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-  if (!isDesktop) return;
+  if (!isDesktop) {
+    initMobileTimeline();
+    return;
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const container = document.querySelector('.timeline-scroll-container');

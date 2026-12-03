@@ -122,7 +122,8 @@ const yearDigits = String(stops[0].year).split('');
   <!-- Mobile: vertical timeline fallback (same-year events grouped, like the desktop stops) -->
   <div class="md:hidden px-8 py-24">
     <h2 class="text-sm uppercase tracking-widest text-black/40">Timeline</h2>
-    <div class="mt-12 space-y-6 border-l border-black/10 pl-6">
+    <div class="tl-mobile-list relative mt-12 space-y-6 border-l border-black/10 pl-6">
+      <div class="tl-mobile-fill absolute -left-px top-0 w-px h-0 bg-accent" aria-hidden="true"></div>
       {stops.map((s) => (
         <div class:list={['timeline-event-mobile', { 'tl-mobile-upcoming': s.upcoming }]} data-reveal data-reveal-start="top 70%">
           <span class="text-xs text-accent uppercase tracking-widest tabular-nums">{s.year}</span>

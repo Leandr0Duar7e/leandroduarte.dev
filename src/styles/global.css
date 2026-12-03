@@ -396,6 +396,17 @@ noscript ~ .reading-text {
 }
 /* mobile list: "More to come…" under the upcoming item, lighter */
 .tl-mobile-upcoming p.tl-mobile-more { color: rgb(0 0 0 / 0.36); }
+/* mobile list: the scroll-filled rail ends in a dot */
+.tl-mobile-fill::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C94E25;
+}
 /* ============ end Timeline ============ */
 
 /* ============================================
