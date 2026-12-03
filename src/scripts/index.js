@@ -15,7 +15,6 @@ import { initCursor } from './cursor.js';
 import { initCursorTrail } from './cursor-trail.js';
 import { initScrollProgress } from './scroll-progress.js';
 import { initCube } from './cube.js';
-import { initNavTheme } from './nav-theme.js';
 import { initVideoAutoplay } from './video-autoplay.js';
 import { initTimeline } from './timeline.js';
 import { initParallax } from './parallax.js';
@@ -29,7 +28,6 @@ initPreloader();
 // 3. Scroll-driven effects
 initScrollProgress();
 initCube();
-initNavTheme();
 
 // 4. Content animations
 initSplitTextReveals();
