@@ -4,6 +4,9 @@
 // Ref: design-code-patterns.md §7, §8
 ---
 
+<!-- Mobile: thin orange bar across the top instead of the cube -->
+<div class="scroll-progress__bar md:hidden fixed inset-x-0 top-0 z-50 h-0.5 bg-accent origin-left scale-x-0 pointer-events-none" aria-hidden="true"></div>
+
 <div class="scroll-progress fixed right-8 top-1/2 z-50 -translate-y-1/2 hidden md:block">
   <!-- 3D Cube -->
   <div class="cube-viewport" style="perspective: 600px; width: 60px; height: 60px;">

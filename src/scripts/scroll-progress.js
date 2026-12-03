@@ -10,15 +10,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initScrollProgress() {
   const progressEl = document.querySelector('.scroll-progress__number');
-  if (!progressEl) return;
+  const barEl = document.querySelector('.scroll-progress__bar'); // mobile
+  if (!progressEl && !barEl) return;
 
   ScrollTrigger.create({
     trigger: document.body,
     start: 'top top',
     end: 'bottom bottom',
     onUpdate: (self) => {
-      const percent = Math.round(self.progress * 100);
-      progressEl.textContent = `${percent}%`;
+      if (progressEl) progressEl.textContent = `${Math.round(self.progress * 100)}%`;
+      if (barEl) barEl.style.scale = `${self.progress} 1`; // Tailwind scale-x-0 uses the scale property
     },
   });
 }
