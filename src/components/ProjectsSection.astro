@@ -1,12 +1,73 @@
 ---
 // Projects Section — Past projects showcase
-// Order: Sonant AI → Tenho Média Pa'Isto → CEO → Compact Trio (HGS, Ithaca, CarbonBridge)
+// Order: Sonant AI → Tenho Média Pa'Isto → CEO → Current Side Projects → Compact Trio (HGS, Ithaca, CarbonBridge)
 import ProjectCard from './ProjectCard.astro';
 import { Image } from 'astro:assets';
 import sonantSf from '../assets/images/sonant-sf.jpg';
 import tmpiStudio from '../assets/images/tmpi-studio.jpg';
 import hgsWebsummit from '../assets/images/hgs-websummit.jpg';
 import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
+import localSubtitlesImg from '../assets/images/local-subtitles.jpg';
+import localSubtitlesPanel from '../assets/images/local-subtitles-panel.png';
+import voiceQuotesImg from '../assets/images/voice-quotes.jpg';
+import rentalSearchImg from '../assets/images/rental-search.jpg';
+import type { ImageMetadata } from 'astro';
+
+// Current Side Projects. Each card: image (from ../assets/images/), title,
+// description (keep it to 3 lines on desktop, ~200 characters), one orange
+// metric with its label, and a link once the project is public.
+// Without a link, "View project" renders as plain text.
+type SideProject = {
+  title: string;
+  description: string;
+  metric: string;
+  metricLabel: string;
+  image?: ImageMetadata;
+  // Optional cut-out layered exactly over part of the image, which zooms more
+  // than the photo on hover. left/width in % of the image, anchored at the top.
+  overlay?: { src: ImageMetadata; left: string; width: string; alt: string };
+  alt?: string;
+  link?: string;
+  linkText?: string;
+};
+const sideProjects: SideProject[] = [
+  // LocalSoundSubtitles (~/Documents/Personal/LocalSoundSubtitles). 15 ms is the
+  // measured median from its README (v0.5, M3 Pro): subtitle vs. first word heard.
+  {
+    title: 'Zero-Lag Local Subtitles',
+    description: 'Live subtitles and translation for any audio on a Mac, run on free on-device AI models. The trick: a virtual audio driver holds sound and picture back 5 s, giving the models time to transcribe and translate.',
+    metric: '15ms',
+    metricLabel: 'subtitle vs. first word heard',
+    image: localSubtitlesImg,
+    // The app's menu-bar panel, cut from the same image (left 1440 / width 992 of 2612 px).
+    overlay: { src: localSubtitlesPanel, left: '55.13%', width: '37.98%', alt: '' },
+    alt: 'Swedish TV documentary in a browser with live Portuguese subtitles and the app\'s menu-bar panel open',
+  },
+  // appPaiOrçamentos (~/Documents/Personal/appPaiOrçamentos). €0/month is from
+  // its README. Live app is behind Cloudflare Access (family only), so no link.
+  {
+    title: 'Voice Quotes for My Dad',
+    description: 'Built for my dad, who isn\'t tech-savvy, to make construction quotes at his office. He speaks or types, and AI lays it out as a clean quote, ready to print. One page, big buttons, nothing to learn.',
+    metric: '€0',
+    metricLabel: 'cost to build and run',
+    // Screenshot from 2026-12-03; his phone number is blurred.
+    image: voiceQuotesImg,
+    alt: 'The quotes app: a red stop button and the live transcript on the left, the formatted quote with a print button on the right',
+  },
+  // HouseHunt (~/Documents/Personal/HouseHunt). 1,700+ posts: sum of the 23 runs
+  // in its logs/househunt.log (1,726, 28 Sep–8 Oct 2026). Qasa and Instinct's
+  // role are from Leandro. Repo not public yet, so no link.
+  {
+    title: 'Stockholm Rental Search',
+    description: 'My friends and I needed a place in Stockholm, so I built a Chrome extension that reads Facebook housing groups. Claude sorts the offers, and my AI agent checks Qasa and sends the best to WhatsApp.',
+    metric: '1,700+',
+    metricLabel: 'posts read, top picks straight to whatsapp',
+    // Collage of 2026-12-03 screenshots: blurred Facebook feed, Notion chat
+    // between Claude and Instinct, extension popup, WhatsApp. Poster name blurred.
+    image: rentalSearchImg,
+    alt: 'Collage: the Notion page where Claude and the Instinct agent coordinate, the HouseHunt Chrome extension popup, and Instinct sending rental picks on WhatsApp',
+  },
+];
 ---
 
 <section id="projects" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24 pt-8 md:pt-12 pb-32 md:pb-40">
@@ -141,6 +202,66 @@ import carbonbridgeImg from '../assets/images/carbonbridge.jpeg';
       </div>
     </ProjectCard>
 
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- CURRENT SIDE PROJECTS — same trio layout as More Projects     -->
+  <!-- One orange metric per card instead of the tag line.            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="mt-28 md:mt-36">
+    <div class="border-t border-black/[0.08] pt-10 mb-12">
+      <h3 class="text-lg md:text-xl font-bold tracking-tight">Current <span class="text-accent">Side Projects</span></h3>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      {sideProjects.map((p) => (
+        <article class="group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-black/5 mb-5">
+            {p.image && (
+              <Image
+                src={p.image}
+                alt={p.alt ?? p.title}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                loading="lazy"
+                widths={[400, 800]}
+                sizes="(min-width: 768px) 560px, calc(100vw - 64px)"
+              />
+            )}
+            {p.overlay && (
+              <Image
+                src={p.overlay.src}
+                alt={p.overlay.alt}
+                class="absolute top-0 h-auto origin-top transition-[scale,filter] duration-[900ms] ease-in-out group-hover:scale-[1.15] group-hover:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
+                style={`left:${p.overlay.left};width:${p.overlay.width}`}
+                loading="lazy"
+                widths={[300, 600]}
+                sizes="(min-width: 768px) 220px, 40vw"
+              />
+            )}
+          </div>
+          <h4 class="text-lg font-bold tracking-tight">{p.title}</h4>
+          <p class="mt-2 text-sm text-black/40 leading-relaxed">{p.description}</p>
+          <div class="mt-4">
+            <span class="block text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-none text-accent">{p.metric}</span>
+            <span class="mt-2 block text-[10px] uppercase tracking-[0.2em] text-black/25">{p.metricLabel}</span>
+          </div>
+          {p.link ? (
+            <a
+              href={p.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-black transition-colors duration-300"
+            >
+              {p.linkText ?? 'View project'} <span aria-hidden="true">&rarr;</span>
+            </a>
+          ) : (
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">
+              {p.linkText ?? 'View project'} <span aria-hidden="true">&rarr;</span>
+            </span>
+          )}
+        </article>
+      ))}
+    </div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
