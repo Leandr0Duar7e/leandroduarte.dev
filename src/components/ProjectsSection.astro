@@ -213,9 +213,9 @@ const sideProjects: SideProject[] = [
       <h3 class="text-lg md:text-xl font-bold tracking-tight">Current <span class="text-accent">Side Projects</span></h3>
     </div>
 
-    <div class="grid gap-8 md:grid-cols-3">
+    <div class="swipe-row flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-8 px-8 scroll-px-8 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0">
       {sideProjects.map((p) => (
-        <article class="group">
+        <article class="group w-[85%] shrink-0 snap-start md:w-auto" data-touch-zoom={p.overlay ? '' : undefined}>
           <div class="relative aspect-[4/3] overflow-hidden bg-black/5 mb-5">
             {p.image && (
               <Image
@@ -231,7 +231,7 @@ const sideProjects: SideProject[] = [
               <Image
                 src={p.overlay.src}
                 alt={p.overlay.alt}
-                class="absolute top-0 h-auto origin-top transition-[scale,filter] duration-[900ms] ease-in-out group-hover:scale-[1.15] group-hover:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
+                class="absolute top-0 h-auto origin-top transition-[scale,filter] duration-[900ms] ease-in-out group-hover:scale-[1.15] group-hover:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] group-[.is-active]:scale-[1.15] group-[.is-active]:drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
                 style={`left:${p.overlay.left};width:${p.overlay.width}`}
                 loading="lazy"
                 widths={[300, 600]}
@@ -272,10 +272,10 @@ const sideProjects: SideProject[] = [
       <h3 class="text-lg md:text-xl font-bold tracking-tight">More Projects</h3>
     </div>
 
-    <div class="grid gap-8 md:grid-cols-3">
+    <div class="swipe-row flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-8 px-8 scroll-px-8 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0">
 
       <!-- a) Hash Game Store -->
-      <article class="group">
+      <article class="group w-[85%] shrink-0 snap-start md:w-auto">
         <div class="aspect-[4/3] overflow-hidden bg-black/5 mb-5">
           <Image
             src={hgsWebsummit}
@@ -305,7 +305,7 @@ const sideProjects: SideProject[] = [
       </article>
 
       <!-- b) Ithaca -->
-      <article class="group">
+      <article class="group w-[85%] shrink-0 snap-start md:w-auto">
         <div class="aspect-[4/3] overflow-hidden bg-black/5 mb-5 relative">
           <video
             src="/videos/ithaca-commercial.mp4"
@@ -339,7 +339,7 @@ const sideProjects: SideProject[] = [
       </article>
 
       <!-- c) CarbonBridge -->
-      <article class="group">
+      <article class="group w-[85%] shrink-0 snap-start md:w-auto">
         <div class="aspect-[4/3] overflow-hidden bg-black/5 mb-5">
           <Image
             src={carbonbridgeImg}
@@ -383,4 +383,14 @@ document.querySelectorAll('.audio-toggle').forEach(btn => {
     }
   });
 });
+
+// Touch screens have no hover: zoom a side project's overlay while its card
+// is in the middle band of the screen (same classes as the hover state).
+if (window.matchMedia('(hover: none)').matches) {
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-active', e.isIntersecting)),
+    { rootMargin: '-35% 0px -35% 0px' },
+  );
+  document.querySelectorAll('[data-touch-zoom]').forEach((el) => io.observe(el));
+}
 </script>

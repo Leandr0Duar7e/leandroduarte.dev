@@ -104,6 +104,14 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* Mobile swipe rows (projects): swipeable without a visible scrollbar */
+.swipe-row {
+  scrollbar-width: none;
+}
+.swipe-row::-webkit-scrollbar {
+  display: none;
+}
+
 /* ============================================
    Fixed stage — background never moves
    ============================================ */
