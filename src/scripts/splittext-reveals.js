@@ -48,4 +48,17 @@ function initScrollReveals() {
       },
     });
   });
+
+  // Mobile photo pairs (current chapter, personal): slide and tilt into place
+  // with the scroll, a light version of the desktop fly-through.
+  gsap.utils.toArray('[data-photo-in]').forEach((el) => {
+    const dir = el.dataset.photoIn === 'right' ? 1 : -1;
+    gsap.from(el, {
+      xPercent: 60 * dir,
+      rotate: 8 * dir,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 55%', scrub: true },
+    });
+  });
 }
