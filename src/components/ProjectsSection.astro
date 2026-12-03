@@ -68,6 +68,10 @@ const sideProjects: SideProject[] = [
     alt: 'Collage: the Notion page where Claude and the Instinct agent coordinate, the HouseHunt Chrome extension popup, and Instinct sending rental picks on WhatsApp',
   },
 ];
+
+// Swipeable row on mobile, 3-column grid from md up.
+const swipeRow =
+  'swipe-row flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-8 px-8 scroll-px-8 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0';
 ---
 
 <section id="projects" data-section-theme="light" class="relative px-8 md:px-16 lg:px-24 pt-8 md:pt-12 pb-32 md:pb-40">
@@ -213,7 +217,7 @@ const sideProjects: SideProject[] = [
       <h3 class="text-lg md:text-xl font-bold tracking-tight">Current <span class="text-accent">Side Projects</span></h3>
     </div>
 
-    <div class="swipe-row flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-8 px-8 scroll-px-8 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0">
+    <div class={swipeRow}>
       {sideProjects.map((p) => (
         <article class="group w-[85%] shrink-0 snap-start md:w-auto" data-touch-zoom={p.overlay ? '' : undefined}>
           <div class="relative aspect-[4/3] overflow-hidden bg-black/5 mb-5">
@@ -272,7 +276,7 @@ const sideProjects: SideProject[] = [
       <h3 class="text-lg md:text-xl font-bold tracking-tight">More Projects</h3>
     </div>
 
-    <div class="swipe-row flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-8 px-8 scroll-px-8 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0">
+    <div class={swipeRow}>
 
       <!-- a) Hash Game Store -->
       <article class="group w-[85%] shrink-0 snap-start md:w-auto">
