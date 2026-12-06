@@ -25,7 +25,12 @@ SOFTWARE.
 CONTENT: ALL RIGHTS RESERVED
 
 The MIT licence above covers the source code only. It does not cover the
-content: the written text, photographs, images, videos, the CV (public/cv.pdf),
-the logo, the favicons and the social preview images. That content is
-Copyright (c) 2026 Leandro Duarte, all rights reserved, and may not be reused
-without written permission.
+content:
+
+- The written text and the CV (public/cv.pdf): Copyright (c) 2026 Leandro
+  Duarte, all rights reserved.
+- Photographs, images, videos, favicons and social preview images:
+  (c) Leandro Duarte or their respective owners, all rights reserved.
+
+None of this content may be reused without written permission. Third-party
+names and logos belong to their owners.

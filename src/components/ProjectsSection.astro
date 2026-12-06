@@ -31,8 +31,8 @@ type SideProject = {
   linkText?: string;
 };
 const sideProjects: SideProject[] = [
-  // LocalSoundSubtitles (~/Documents/Personal/LocalSoundSubtitles). 15 ms is the
-  // measured median from its README (v0.5, M3 Pro): subtitle vs. first word heard.
+  // Captionist. 15 ms is the measured median from its README (v0.5, M3 Pro):
+  // subtitle vs. first word heard.
   {
     title: 'Zero-Lag Local Subtitles',
     description: 'Live subtitles and translation for any audio on a Mac, run on free on-device AI models. The trick: a virtual audio driver holds sound and picture back 5 s, giving the models time to transcribe and translate.',
@@ -43,27 +43,23 @@ const sideProjects: SideProject[] = [
     overlay: { src: localSubtitlesPanel, left: '55.13%', width: '37.98%', alt: '' },
     alt: 'Swedish TV documentary in a browser with live Portuguese subtitles and the app\'s menu-bar panel open',
   },
-  // appPaiOrçamentos (~/Documents/Personal/appPaiOrçamentos). €0/month is from
-  // its README. Live app is behind Cloudflare Access (family only), so no link.
+  // Dictaquote. €0/month is from its README.
   {
     title: 'Voice Quotes for My Dad',
     description: 'Built for my dad, who isn\'t tech-savvy, to make construction quotes at his office. He speaks or types, and AI lays it out as a clean quote, ready to print. One page, big buttons, nothing to learn.',
     metric: '€0',
     metricLabel: 'cost to build and run',
-    // Screenshot from 2026-12-03; his phone number is blurred.
     image: voiceQuotesImg,
     alt: 'The quotes app: a red stop button and the live transcript on the left, the formatted quote with a print button on the right',
   },
-  // HouseHunt (~/Documents/Personal/HouseHunt). 1,700+ posts: sum of the 23 runs
-  // in its logs/househunt.log (1,726, 28 Sep–8 Oct 2026). Qasa and Instinct's
-  // role are from Leandro. Repo not public yet, so no link.
+  // Flathound. 1,700+ posts read across its runs, 28 Sep–8 Oct 2026.
   {
     title: 'Stockholm Rental Search',
     description: 'My friends and I needed a place in Stockholm, so I built a Chrome extension that reads Facebook housing groups. Claude sorts the offers, and my AI agent checks Qasa and sends the best to WhatsApp.',
     metric: '1,700+',
     metricLabel: 'posts read, top picks straight to whatsapp',
-    // Collage of 2026-12-03 screenshots: blurred Facebook feed, Notion chat
-    // between Claude and Instinct, extension popup, WhatsApp. Poster name blurred.
+    // Collage of screenshots: Notion chat between Claude and Instinct,
+    // extension popup, WhatsApp.
     image: rentalSearchImg,
     alt: 'Collage: the Notion page where Claude and the Instinct agent coordinate, the HouseHunt Chrome extension popup, and Instinct sending rental picks on WhatsApp',
   },
