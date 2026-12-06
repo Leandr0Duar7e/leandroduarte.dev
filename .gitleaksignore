@@ -1,0 +1,3 @@
+# Cloudflare Web Analytics beacon token: public by design, served in every page
+f6311e2058b22df107b0c962c04ea9053c2126e5:src/layouts/Layout.astro:generic-api-key:42
+src/layouts/Layout.astro:generic-api-key:42
